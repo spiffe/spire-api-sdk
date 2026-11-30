@@ -247,6 +247,140 @@ func (x *MintWITSVIDResponse) GetSvid() *types.WITSVID {
 	return nil
 }
 
+type MintWAGRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. SPIFFE ID of the subject of the WAG.
+	Id *types.SPIFFEID `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Required. The audience claim to include in the WAG. This is the issuer
+	// identifier of the authorization server the WAG is presented to. A WAG
+	// has exactly one audience.
+	Audience string `protobuf:"bytes,2,opt,name=audience,proto3" json:"audience,omitempty"`
+	// Optional. Scope values to include in the WAG. Each value must be a
+	// valid scope token as defined in RFC 6749 section 3.3. They are joined
+	// with spaces in the scope claim.
+	Scope []string `protobuf:"bytes,3,rep,name=scope,proto3" json:"scope,omitempty"`
+	// Desired TTL of the WAG, in seconds. The server default will be used
+	// if unset. The TTL is advisory only. The actual lifetime of the WAG
+	// may be lower depending on the remaining lifetime of the active WAG
+	// authority.
+	Ttl int32 `protobuf:"varint,4,opt,name=ttl,proto3" json:"ttl,omitempty"`
+	// Optional. Human-readable display name of the subject to include in
+	// the nickname claim. Should be at most 64 characters.
+	Nickname      string `protobuf:"bytes,5,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MintWAGRequest) Reset() {
+	*x = MintWAGRequest{}
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MintWAGRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MintWAGRequest) ProtoMessage() {}
+
+func (x *MintWAGRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MintWAGRequest.ProtoReflect.Descriptor instead.
+func (*MintWAGRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *MintWAGRequest) GetId() *types.SPIFFEID {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+func (x *MintWAGRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *MintWAGRequest) GetScope() []string {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *MintWAGRequest) GetTtl() int32 {
+	if x != nil {
+		return x.Ttl
+	}
+	return 0
+}
+
+func (x *MintWAGRequest) GetNickname() string {
+	if x != nil {
+		return x.Nickname
+	}
+	return ""
+}
+
+type MintWAGResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The newly issued WAG.
+	Wag           *types.WAG `protobuf:"bytes,1,opt,name=wag,proto3" json:"wag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MintWAGResponse) Reset() {
+	*x = MintWAGResponse{}
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MintWAGResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MintWAGResponse) ProtoMessage() {}
+
+func (x *MintWAGResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MintWAGResponse.ProtoReflect.Descriptor instead.
+func (*MintWAGResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *MintWAGResponse) GetWag() *types.WAG {
+	if x != nil {
+		return x.Wag
+	}
+	return nil
+}
+
 type MintJWTSVIDRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. SPIFFE ID of the JWT-SVID.
@@ -265,7 +399,7 @@ type MintJWTSVIDRequest struct {
 
 func (x *MintJWTSVIDRequest) Reset() {
 	*x = MintJWTSVIDRequest{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[4]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -277,7 +411,7 @@ func (x *MintJWTSVIDRequest) String() string {
 func (*MintJWTSVIDRequest) ProtoMessage() {}
 
 func (x *MintJWTSVIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[4]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -290,7 +424,7 @@ func (x *MintJWTSVIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MintJWTSVIDRequest.ProtoReflect.Descriptor instead.
 func (*MintJWTSVIDRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{4}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *MintJWTSVIDRequest) GetId() *types.SPIFFEID {
@@ -324,7 +458,7 @@ type MintJWTSVIDResponse struct {
 
 func (x *MintJWTSVIDResponse) Reset() {
 	*x = MintJWTSVIDResponse{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[5]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -336,7 +470,7 @@ func (x *MintJWTSVIDResponse) String() string {
 func (*MintJWTSVIDResponse) ProtoMessage() {}
 
 func (x *MintJWTSVIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[5]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -349,7 +483,7 @@ func (x *MintJWTSVIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MintJWTSVIDResponse.ProtoReflect.Descriptor instead.
 func (*MintJWTSVIDResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{5}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *MintJWTSVIDResponse) GetSvid() *types.JWTSVID {
@@ -370,7 +504,7 @@ type BatchNewX509SVIDRequest struct {
 
 func (x *BatchNewX509SVIDRequest) Reset() {
 	*x = BatchNewX509SVIDRequest{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[6]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -382,7 +516,7 @@ func (x *BatchNewX509SVIDRequest) String() string {
 func (*BatchNewX509SVIDRequest) ProtoMessage() {}
 
 func (x *BatchNewX509SVIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[6]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -395,7 +529,7 @@ func (x *BatchNewX509SVIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchNewX509SVIDRequest.ProtoReflect.Descriptor instead.
 func (*BatchNewX509SVIDRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{6}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *BatchNewX509SVIDRequest) GetParams() []*NewX509SVIDParams {
@@ -415,7 +549,7 @@ type BatchNewX509SVIDResponse struct {
 
 func (x *BatchNewX509SVIDResponse) Reset() {
 	*x = BatchNewX509SVIDResponse{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[7]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -427,7 +561,7 @@ func (x *BatchNewX509SVIDResponse) String() string {
 func (*BatchNewX509SVIDResponse) ProtoMessage() {}
 
 func (x *BatchNewX509SVIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[7]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -440,7 +574,7 @@ func (x *BatchNewX509SVIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchNewX509SVIDResponse.ProtoReflect.Descriptor instead.
 func (*BatchNewX509SVIDResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{7}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *BatchNewX509SVIDResponse) GetResults() []*BatchNewX509SVIDResponse_Result {
@@ -463,7 +597,7 @@ type NewJWTSVIDRequest struct {
 
 func (x *NewJWTSVIDRequest) Reset() {
 	*x = NewJWTSVIDRequest{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[8]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -475,7 +609,7 @@ func (x *NewJWTSVIDRequest) String() string {
 func (*NewJWTSVIDRequest) ProtoMessage() {}
 
 func (x *NewJWTSVIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[8]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -488,7 +622,7 @@ func (x *NewJWTSVIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewJWTSVIDRequest.ProtoReflect.Descriptor instead.
 func (*NewJWTSVIDRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{8}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *NewJWTSVIDRequest) GetEntryId() string {
@@ -516,7 +650,7 @@ type BatchNewWITSVIDRequest struct {
 
 func (x *BatchNewWITSVIDRequest) Reset() {
 	*x = BatchNewWITSVIDRequest{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[9]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -528,7 +662,7 @@ func (x *BatchNewWITSVIDRequest) String() string {
 func (*BatchNewWITSVIDRequest) ProtoMessage() {}
 
 func (x *BatchNewWITSVIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[9]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -541,7 +675,7 @@ func (x *BatchNewWITSVIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchNewWITSVIDRequest.ProtoReflect.Descriptor instead.
 func (*BatchNewWITSVIDRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{9}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BatchNewWITSVIDRequest) GetParams() []*NewWITSVIDParams {
@@ -561,7 +695,7 @@ type BatchNewWITSVIDResponse struct {
 
 func (x *BatchNewWITSVIDResponse) Reset() {
 	*x = BatchNewWITSVIDResponse{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[10]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -573,7 +707,7 @@ func (x *BatchNewWITSVIDResponse) String() string {
 func (*BatchNewWITSVIDResponse) ProtoMessage() {}
 
 func (x *BatchNewWITSVIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[10]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -586,7 +720,7 @@ func (x *BatchNewWITSVIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchNewWITSVIDResponse.ProtoReflect.Descriptor instead.
 func (*BatchNewWITSVIDResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{10}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *BatchNewWITSVIDResponse) GetResults() []*BatchNewWITSVIDResponse_Result {
@@ -606,7 +740,7 @@ type NewJWTSVIDResponse struct {
 
 func (x *NewJWTSVIDResponse) Reset() {
 	*x = NewJWTSVIDResponse{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[11]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -618,7 +752,7 @@ func (x *NewJWTSVIDResponse) String() string {
 func (*NewJWTSVIDResponse) ProtoMessage() {}
 
 func (x *NewJWTSVIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[11]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -631,12 +765,124 @@ func (x *NewJWTSVIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewJWTSVIDResponse.ProtoReflect.Descriptor instead.
 func (*NewJWTSVIDResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{11}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *NewJWTSVIDResponse) GetSvid() *types.JWTSVID {
 	if x != nil {
 		return x.Svid
+	}
+	return nil
+}
+
+type NewWAGRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The entry ID of the identity being requested.
+	EntryId string `protobuf:"bytes,1,opt,name=entry_id,json=entryId,proto3" json:"entry_id,omitempty"`
+	// Required. The audience claim to include in the WAG. This is the issuer
+	// identifier of the authorization server the WAG is presented to. A WAG
+	// has exactly one audience.
+	Audience string `protobuf:"bytes,2,opt,name=audience,proto3" json:"audience,omitempty"`
+	// Optional. Scope values to include in the WAG. Each value must be a
+	// valid scope token as defined in RFC 6749 section 3.3. They are joined
+	// with spaces in the scope claim.
+	Scope         []string `protobuf:"bytes,3,rep,name=scope,proto3" json:"scope,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NewWAGRequest) Reset() {
+	*x = NewWAGRequest{}
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewWAGRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewWAGRequest) ProtoMessage() {}
+
+func (x *NewWAGRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewWAGRequest.ProtoReflect.Descriptor instead.
+func (*NewWAGRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *NewWAGRequest) GetEntryId() string {
+	if x != nil {
+		return x.EntryId
+	}
+	return ""
+}
+
+func (x *NewWAGRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *NewWAGRequest) GetScope() []string {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+type NewWAGResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The newly issued WAG.
+	Wag           *types.WAG `protobuf:"bytes,1,opt,name=wag,proto3" json:"wag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NewWAGResponse) Reset() {
+	*x = NewWAGResponse{}
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewWAGResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewWAGResponse) ProtoMessage() {}
+
+func (x *NewWAGResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewWAGResponse.ProtoReflect.Descriptor instead.
+func (*NewWAGResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *NewWAGResponse) GetWag() *types.WAG {
+	if x != nil {
+		return x.Wag
 	}
 	return nil
 }
@@ -657,7 +903,7 @@ type NewDownstreamX509CARequest struct {
 
 func (x *NewDownstreamX509CARequest) Reset() {
 	*x = NewDownstreamX509CARequest{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[12]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -669,7 +915,7 @@ func (x *NewDownstreamX509CARequest) String() string {
 func (*NewDownstreamX509CARequest) ProtoMessage() {}
 
 func (x *NewDownstreamX509CARequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[12]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -682,7 +928,7 @@ func (x *NewDownstreamX509CARequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewDownstreamX509CARequest.ProtoReflect.Descriptor instead.
 func (*NewDownstreamX509CARequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{12}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *NewDownstreamX509CARequest) GetCsr() []byte {
@@ -713,7 +959,7 @@ type NewDownstreamX509CAResponse struct {
 
 func (x *NewDownstreamX509CAResponse) Reset() {
 	*x = NewDownstreamX509CAResponse{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[13]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -725,7 +971,7 @@ func (x *NewDownstreamX509CAResponse) String() string {
 func (*NewDownstreamX509CAResponse) ProtoMessage() {}
 
 func (x *NewDownstreamX509CAResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[13]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -738,7 +984,7 @@ func (x *NewDownstreamX509CAResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewDownstreamX509CAResponse.ProtoReflect.Descriptor instead.
 func (*NewDownstreamX509CAResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{13}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *NewDownstreamX509CAResponse) GetCaCertChain() [][]byte {
@@ -769,7 +1015,7 @@ type NewX509SVIDParams struct {
 
 func (x *NewX509SVIDParams) Reset() {
 	*x = NewX509SVIDParams{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[14]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -781,7 +1027,7 @@ func (x *NewX509SVIDParams) String() string {
 func (*NewX509SVIDParams) ProtoMessage() {}
 
 func (x *NewX509SVIDParams) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[14]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -794,7 +1040,7 @@ func (x *NewX509SVIDParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewX509SVIDParams.ProtoReflect.Descriptor instead.
 func (*NewX509SVIDParams) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{14}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *NewX509SVIDParams) GetEntryId() string {
@@ -826,7 +1072,7 @@ type NewWITSVIDParams struct {
 
 func (x *NewWITSVIDParams) Reset() {
 	*x = NewWITSVIDParams{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[15]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -838,7 +1084,7 @@ func (x *NewWITSVIDParams) String() string {
 func (*NewWITSVIDParams) ProtoMessage() {}
 
 func (x *NewWITSVIDParams) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[15]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -851,7 +1097,7 @@ func (x *NewWITSVIDParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewWITSVIDParams.ProtoReflect.Descriptor instead.
 func (*NewWITSVIDParams) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{15}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *NewWITSVIDParams) GetEntryId() string {
@@ -887,7 +1133,7 @@ type BatchNewX509SVIDResponse_Result struct {
 
 func (x *BatchNewX509SVIDResponse_Result) Reset() {
 	*x = BatchNewX509SVIDResponse_Result{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[16]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -899,7 +1145,7 @@ func (x *BatchNewX509SVIDResponse_Result) String() string {
 func (*BatchNewX509SVIDResponse_Result) ProtoMessage() {}
 
 func (x *BatchNewX509SVIDResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[16]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -912,7 +1158,7 @@ func (x *BatchNewX509SVIDResponse_Result) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchNewX509SVIDResponse_Result.ProtoReflect.Descriptor instead.
 func (*BatchNewX509SVIDResponse_Result) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{7, 0}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{9, 0}
 }
 
 func (x *BatchNewX509SVIDResponse_Result) GetStatus() *types.Status {
@@ -941,7 +1187,7 @@ type BatchNewWITSVIDResponse_Result struct {
 
 func (x *BatchNewWITSVIDResponse_Result) Reset() {
 	*x = BatchNewWITSVIDResponse_Result{}
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[17]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -953,7 +1199,7 @@ func (x *BatchNewWITSVIDResponse_Result) String() string {
 func (*BatchNewWITSVIDResponse_Result) ProtoMessage() {}
 
 func (x *BatchNewWITSVIDResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[17]
+	mi := &file_spire_api_server_svid_v1_svid_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -966,7 +1212,7 @@ func (x *BatchNewWITSVIDResponse_Result) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchNewWITSVIDResponse_Result.ProtoReflect.Descriptor instead.
 func (*BatchNewWITSVIDResponse_Result) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{10, 0}
+	return file_spire_api_server_svid_v1_svid_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *BatchNewWITSVIDResponse_Result) GetStatus() *types.Status {
@@ -987,7 +1233,7 @@ var File_spire_api_server_svid_v1_svid_proto protoreflect.FileDescriptor
 
 const file_spire_api_server_svid_v1_svid_proto_rawDesc = "" +
 	"\n" +
-	"#spire/api/server/svid/v1/svid.proto\x12\x18spire.api.server.svid.v1\x1a\x1dspire/api/types/jwtsvid.proto\x1a\x1espire/api/types/spiffeid.proto\x1a\x1cspire/api/types/status.proto\x1a\x1espire/api/types/x509svid.proto\x1a\x1dspire/api/types/witsvid.proto\"9\n" +
+	"#spire/api/server/svid/v1/svid.proto\x12\x18spire.api.server.svid.v1\x1a\x1dspire/api/types/jwtsvid.proto\x1a\x1espire/api/types/spiffeid.proto\x1a\x1cspire/api/types/status.proto\x1a\x19spire/api/types/wag.proto\x1a\x1espire/api/types/x509svid.proto\x1a\x1dspire/api/types/witsvid.proto\"9\n" +
 	"\x13MintX509SVIDRequest\x12\x10\n" +
 	"\x03csr\x18\x01 \x01(\fR\x03csr\x12\x10\n" +
 	"\x03ttl\x18\x02 \x01(\x05R\x03ttl\"E\n" +
@@ -1000,7 +1246,15 @@ const file_spire_api_server_svid_v1_svid_proto_rawDesc = "" +
 	"\x03ttl\x18\x03 \x01(\x05R\x03ttl\x12+\n" +
 	"\x11signing_algorithm\x18\x04 \x01(\tR\x10signingAlgorithm\"C\n" +
 	"\x13MintWITSVIDResponse\x12,\n" +
-	"\x04svid\x18\x01 \x01(\v2\x18.spire.api.types.WITSVIDR\x04svid\"m\n" +
+	"\x04svid\x18\x01 \x01(\v2\x18.spire.api.types.WITSVIDR\x04svid\"\x9b\x01\n" +
+	"\x0eMintWAGRequest\x12)\n" +
+	"\x02id\x18\x01 \x01(\v2\x19.spire.api.types.SPIFFEIDR\x02id\x12\x1a\n" +
+	"\baudience\x18\x02 \x01(\tR\baudience\x12\x14\n" +
+	"\x05scope\x18\x03 \x03(\tR\x05scope\x12\x10\n" +
+	"\x03ttl\x18\x04 \x01(\x05R\x03ttl\x12\x1a\n" +
+	"\bnickname\x18\x05 \x01(\tR\bnickname\"9\n" +
+	"\x0fMintWAGResponse\x12&\n" +
+	"\x03wag\x18\x01 \x01(\v2\x14.spire.api.types.WAGR\x03wag\"m\n" +
 	"\x12MintJWTSVIDRequest\x12)\n" +
 	"\x02id\x18\x01 \x01(\v2\x19.spire.api.types.SPIFFEIDR\x02id\x12\x1a\n" +
 	"\baudience\x18\x02 \x03(\tR\baudience\x12\x10\n" +
@@ -1025,7 +1279,13 @@ const file_spire_api_server_svid_v1_svid_proto_rawDesc = "" +
 	"\x06status\x18\x01 \x01(\v2\x17.spire.api.types.StatusR\x06status\x12,\n" +
 	"\x04svid\x18\x02 \x01(\v2\x18.spire.api.types.WITSVIDR\x04svid\"B\n" +
 	"\x12NewJWTSVIDResponse\x12,\n" +
-	"\x04svid\x18\x01 \x01(\v2\x18.spire.api.types.JWTSVIDR\x04svid\"S\n" +
+	"\x04svid\x18\x01 \x01(\v2\x18.spire.api.types.JWTSVIDR\x04svid\"\\\n" +
+	"\rNewWAGRequest\x12\x19\n" +
+	"\bentry_id\x18\x01 \x01(\tR\aentryId\x12\x1a\n" +
+	"\baudience\x18\x02 \x01(\tR\baudience\x12\x14\n" +
+	"\x05scope\x18\x03 \x03(\tR\x05scope\"8\n" +
+	"\x0eNewWAGResponse\x12&\n" +
+	"\x03wag\x18\x01 \x01(\v2\x14.spire.api.types.WAGR\x03wag\"S\n" +
 	"\x1aNewDownstreamX509CARequest\x12\x10\n" +
 	"\x03csr\x18\x01 \x01(\fR\x03csr\x12#\n" +
 	"\rpreferred_ttl\x18\x02 \x01(\x05R\fpreferredTtl\"l\n" +
@@ -1039,15 +1299,17 @@ const file_spire_api_server_svid_v1_svid_proto_rawDesc = "" +
 	"\bentry_id\x18\x01 \x01(\tR\aentryId\x12\x1d\n" +
 	"\n" +
 	"public_key\x18\x02 \x01(\fR\tpublicKey\x12+\n" +
-	"\x11signing_algorithm\x18\x03 \x01(\tR\x10signingAlgorithm2\xae\x06\n" +
+	"\x11signing_algorithm\x18\x03 \x01(\tR\x10signingAlgorithm2\xeb\a\n" +
 	"\x04SVID\x12m\n" +
 	"\fMintX509SVID\x12-.spire.api.server.svid.v1.MintX509SVIDRequest\x1a..spire.api.server.svid.v1.MintX509SVIDResponse\x12j\n" +
 	"\vMintJWTSVID\x12,.spire.api.server.svid.v1.MintJWTSVIDRequest\x1a-.spire.api.server.svid.v1.MintJWTSVIDResponse\x12j\n" +
-	"\vMintWITSVID\x12,.spire.api.server.svid.v1.MintWITSVIDRequest\x1a-.spire.api.server.svid.v1.MintWITSVIDResponse\x12y\n" +
+	"\vMintWITSVID\x12,.spire.api.server.svid.v1.MintWITSVIDRequest\x1a-.spire.api.server.svid.v1.MintWITSVIDResponse\x12^\n" +
+	"\aMintWAG\x12(.spire.api.server.svid.v1.MintWAGRequest\x1a).spire.api.server.svid.v1.MintWAGResponse\x12y\n" +
 	"\x10BatchNewX509SVID\x121.spire.api.server.svid.v1.BatchNewX509SVIDRequest\x1a2.spire.api.server.svid.v1.BatchNewX509SVIDResponse\x12g\n" +
 	"\n" +
 	"NewJWTSVID\x12+.spire.api.server.svid.v1.NewJWTSVIDRequest\x1a,.spire.api.server.svid.v1.NewJWTSVIDResponse\x12v\n" +
-	"\x0fBatchNewWITSVID\x120.spire.api.server.svid.v1.BatchNewWITSVIDRequest\x1a1.spire.api.server.svid.v1.BatchNewWITSVIDResponse\x12\x82\x01\n" +
+	"\x0fBatchNewWITSVID\x120.spire.api.server.svid.v1.BatchNewWITSVIDRequest\x1a1.spire.api.server.svid.v1.BatchNewWITSVIDResponse\x12[\n" +
+	"\x06NewWAG\x12'.spire.api.server.svid.v1.NewWAGRequest\x1a(.spire.api.server.svid.v1.NewWAGResponse\x12\x82\x01\n" +
 	"\x13NewDownstreamX509CA\x124.spire.api.server.svid.v1.NewDownstreamX509CARequest\x1a5.spire.api.server.svid.v1.NewDownstreamX509CAResponseBGZEgithub.com/spiffe/spire-api-sdk/proto/spire/api/server/svid/v1;svidv1b\x06proto3"
 
 var (
@@ -1062,66 +1324,78 @@ func file_spire_api_server_svid_v1_svid_proto_rawDescGZIP() []byte {
 	return file_spire_api_server_svid_v1_svid_proto_rawDescData
 }
 
-var file_spire_api_server_svid_v1_svid_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
+var file_spire_api_server_svid_v1_svid_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_spire_api_server_svid_v1_svid_proto_goTypes = []any{
 	(*MintX509SVIDRequest)(nil),             // 0: spire.api.server.svid.v1.MintX509SVIDRequest
 	(*MintX509SVIDResponse)(nil),            // 1: spire.api.server.svid.v1.MintX509SVIDResponse
 	(*MintWITSVIDRequest)(nil),              // 2: spire.api.server.svid.v1.MintWITSVIDRequest
 	(*MintWITSVIDResponse)(nil),             // 3: spire.api.server.svid.v1.MintWITSVIDResponse
-	(*MintJWTSVIDRequest)(nil),              // 4: spire.api.server.svid.v1.MintJWTSVIDRequest
-	(*MintJWTSVIDResponse)(nil),             // 5: spire.api.server.svid.v1.MintJWTSVIDResponse
-	(*BatchNewX509SVIDRequest)(nil),         // 6: spire.api.server.svid.v1.BatchNewX509SVIDRequest
-	(*BatchNewX509SVIDResponse)(nil),        // 7: spire.api.server.svid.v1.BatchNewX509SVIDResponse
-	(*NewJWTSVIDRequest)(nil),               // 8: spire.api.server.svid.v1.NewJWTSVIDRequest
-	(*BatchNewWITSVIDRequest)(nil),          // 9: spire.api.server.svid.v1.BatchNewWITSVIDRequest
-	(*BatchNewWITSVIDResponse)(nil),         // 10: spire.api.server.svid.v1.BatchNewWITSVIDResponse
-	(*NewJWTSVIDResponse)(nil),              // 11: spire.api.server.svid.v1.NewJWTSVIDResponse
-	(*NewDownstreamX509CARequest)(nil),      // 12: spire.api.server.svid.v1.NewDownstreamX509CARequest
-	(*NewDownstreamX509CAResponse)(nil),     // 13: spire.api.server.svid.v1.NewDownstreamX509CAResponse
-	(*NewX509SVIDParams)(nil),               // 14: spire.api.server.svid.v1.NewX509SVIDParams
-	(*NewWITSVIDParams)(nil),                // 15: spire.api.server.svid.v1.NewWITSVIDParams
-	(*BatchNewX509SVIDResponse_Result)(nil), // 16: spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result
-	(*BatchNewWITSVIDResponse_Result)(nil),  // 17: spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result
-	(*types.X509SVID)(nil),                  // 18: spire.api.types.X509SVID
-	(*types.SPIFFEID)(nil),                  // 19: spire.api.types.SPIFFEID
-	(*types.WITSVID)(nil),                   // 20: spire.api.types.WITSVID
-	(*types.JWTSVID)(nil),                   // 21: spire.api.types.JWTSVID
-	(*types.Status)(nil),                    // 22: spire.api.types.Status
+	(*MintWAGRequest)(nil),                  // 4: spire.api.server.svid.v1.MintWAGRequest
+	(*MintWAGResponse)(nil),                 // 5: spire.api.server.svid.v1.MintWAGResponse
+	(*MintJWTSVIDRequest)(nil),              // 6: spire.api.server.svid.v1.MintJWTSVIDRequest
+	(*MintJWTSVIDResponse)(nil),             // 7: spire.api.server.svid.v1.MintJWTSVIDResponse
+	(*BatchNewX509SVIDRequest)(nil),         // 8: spire.api.server.svid.v1.BatchNewX509SVIDRequest
+	(*BatchNewX509SVIDResponse)(nil),        // 9: spire.api.server.svid.v1.BatchNewX509SVIDResponse
+	(*NewJWTSVIDRequest)(nil),               // 10: spire.api.server.svid.v1.NewJWTSVIDRequest
+	(*BatchNewWITSVIDRequest)(nil),          // 11: spire.api.server.svid.v1.BatchNewWITSVIDRequest
+	(*BatchNewWITSVIDResponse)(nil),         // 12: spire.api.server.svid.v1.BatchNewWITSVIDResponse
+	(*NewJWTSVIDResponse)(nil),              // 13: spire.api.server.svid.v1.NewJWTSVIDResponse
+	(*NewWAGRequest)(nil),                   // 14: spire.api.server.svid.v1.NewWAGRequest
+	(*NewWAGResponse)(nil),                  // 15: spire.api.server.svid.v1.NewWAGResponse
+	(*NewDownstreamX509CARequest)(nil),      // 16: spire.api.server.svid.v1.NewDownstreamX509CARequest
+	(*NewDownstreamX509CAResponse)(nil),     // 17: spire.api.server.svid.v1.NewDownstreamX509CAResponse
+	(*NewX509SVIDParams)(nil),               // 18: spire.api.server.svid.v1.NewX509SVIDParams
+	(*NewWITSVIDParams)(nil),                // 19: spire.api.server.svid.v1.NewWITSVIDParams
+	(*BatchNewX509SVIDResponse_Result)(nil), // 20: spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result
+	(*BatchNewWITSVIDResponse_Result)(nil),  // 21: spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result
+	(*types.X509SVID)(nil),                  // 22: spire.api.types.X509SVID
+	(*types.SPIFFEID)(nil),                  // 23: spire.api.types.SPIFFEID
+	(*types.WITSVID)(nil),                   // 24: spire.api.types.WITSVID
+	(*types.WAG)(nil),                       // 25: spire.api.types.WAG
+	(*types.JWTSVID)(nil),                   // 26: spire.api.types.JWTSVID
+	(*types.Status)(nil),                    // 27: spire.api.types.Status
 }
 var file_spire_api_server_svid_v1_svid_proto_depIdxs = []int32{
-	18, // 0: spire.api.server.svid.v1.MintX509SVIDResponse.svid:type_name -> spire.api.types.X509SVID
-	19, // 1: spire.api.server.svid.v1.MintWITSVIDRequest.id:type_name -> spire.api.types.SPIFFEID
-	20, // 2: spire.api.server.svid.v1.MintWITSVIDResponse.svid:type_name -> spire.api.types.WITSVID
-	19, // 3: spire.api.server.svid.v1.MintJWTSVIDRequest.id:type_name -> spire.api.types.SPIFFEID
-	21, // 4: spire.api.server.svid.v1.MintJWTSVIDResponse.svid:type_name -> spire.api.types.JWTSVID
-	14, // 5: spire.api.server.svid.v1.BatchNewX509SVIDRequest.params:type_name -> spire.api.server.svid.v1.NewX509SVIDParams
-	16, // 6: spire.api.server.svid.v1.BatchNewX509SVIDResponse.results:type_name -> spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result
-	15, // 7: spire.api.server.svid.v1.BatchNewWITSVIDRequest.params:type_name -> spire.api.server.svid.v1.NewWITSVIDParams
-	17, // 8: spire.api.server.svid.v1.BatchNewWITSVIDResponse.results:type_name -> spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result
-	21, // 9: spire.api.server.svid.v1.NewJWTSVIDResponse.svid:type_name -> spire.api.types.JWTSVID
-	22, // 10: spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result.status:type_name -> spire.api.types.Status
-	18, // 11: spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result.svid:type_name -> spire.api.types.X509SVID
-	22, // 12: spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result.status:type_name -> spire.api.types.Status
-	20, // 13: spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result.svid:type_name -> spire.api.types.WITSVID
-	0,  // 14: spire.api.server.svid.v1.SVID.MintX509SVID:input_type -> spire.api.server.svid.v1.MintX509SVIDRequest
-	4,  // 15: spire.api.server.svid.v1.SVID.MintJWTSVID:input_type -> spire.api.server.svid.v1.MintJWTSVIDRequest
-	2,  // 16: spire.api.server.svid.v1.SVID.MintWITSVID:input_type -> spire.api.server.svid.v1.MintWITSVIDRequest
-	6,  // 17: spire.api.server.svid.v1.SVID.BatchNewX509SVID:input_type -> spire.api.server.svid.v1.BatchNewX509SVIDRequest
-	8,  // 18: spire.api.server.svid.v1.SVID.NewJWTSVID:input_type -> spire.api.server.svid.v1.NewJWTSVIDRequest
-	9,  // 19: spire.api.server.svid.v1.SVID.BatchNewWITSVID:input_type -> spire.api.server.svid.v1.BatchNewWITSVIDRequest
-	12, // 20: spire.api.server.svid.v1.SVID.NewDownstreamX509CA:input_type -> spire.api.server.svid.v1.NewDownstreamX509CARequest
-	1,  // 21: spire.api.server.svid.v1.SVID.MintX509SVID:output_type -> spire.api.server.svid.v1.MintX509SVIDResponse
-	5,  // 22: spire.api.server.svid.v1.SVID.MintJWTSVID:output_type -> spire.api.server.svid.v1.MintJWTSVIDResponse
-	3,  // 23: spire.api.server.svid.v1.SVID.MintWITSVID:output_type -> spire.api.server.svid.v1.MintWITSVIDResponse
-	7,  // 24: spire.api.server.svid.v1.SVID.BatchNewX509SVID:output_type -> spire.api.server.svid.v1.BatchNewX509SVIDResponse
-	11, // 25: spire.api.server.svid.v1.SVID.NewJWTSVID:output_type -> spire.api.server.svid.v1.NewJWTSVIDResponse
-	10, // 26: spire.api.server.svid.v1.SVID.BatchNewWITSVID:output_type -> spire.api.server.svid.v1.BatchNewWITSVIDResponse
-	13, // 27: spire.api.server.svid.v1.SVID.NewDownstreamX509CA:output_type -> spire.api.server.svid.v1.NewDownstreamX509CAResponse
-	21, // [21:28] is the sub-list for method output_type
-	14, // [14:21] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	22, // 0: spire.api.server.svid.v1.MintX509SVIDResponse.svid:type_name -> spire.api.types.X509SVID
+	23, // 1: spire.api.server.svid.v1.MintWITSVIDRequest.id:type_name -> spire.api.types.SPIFFEID
+	24, // 2: spire.api.server.svid.v1.MintWITSVIDResponse.svid:type_name -> spire.api.types.WITSVID
+	23, // 3: spire.api.server.svid.v1.MintWAGRequest.id:type_name -> spire.api.types.SPIFFEID
+	25, // 4: spire.api.server.svid.v1.MintWAGResponse.wag:type_name -> spire.api.types.WAG
+	23, // 5: spire.api.server.svid.v1.MintJWTSVIDRequest.id:type_name -> spire.api.types.SPIFFEID
+	26, // 6: spire.api.server.svid.v1.MintJWTSVIDResponse.svid:type_name -> spire.api.types.JWTSVID
+	18, // 7: spire.api.server.svid.v1.BatchNewX509SVIDRequest.params:type_name -> spire.api.server.svid.v1.NewX509SVIDParams
+	20, // 8: spire.api.server.svid.v1.BatchNewX509SVIDResponse.results:type_name -> spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result
+	19, // 9: spire.api.server.svid.v1.BatchNewWITSVIDRequest.params:type_name -> spire.api.server.svid.v1.NewWITSVIDParams
+	21, // 10: spire.api.server.svid.v1.BatchNewWITSVIDResponse.results:type_name -> spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result
+	26, // 11: spire.api.server.svid.v1.NewJWTSVIDResponse.svid:type_name -> spire.api.types.JWTSVID
+	25, // 12: spire.api.server.svid.v1.NewWAGResponse.wag:type_name -> spire.api.types.WAG
+	27, // 13: spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result.status:type_name -> spire.api.types.Status
+	22, // 14: spire.api.server.svid.v1.BatchNewX509SVIDResponse.Result.svid:type_name -> spire.api.types.X509SVID
+	27, // 15: spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result.status:type_name -> spire.api.types.Status
+	24, // 16: spire.api.server.svid.v1.BatchNewWITSVIDResponse.Result.svid:type_name -> spire.api.types.WITSVID
+	0,  // 17: spire.api.server.svid.v1.SVID.MintX509SVID:input_type -> spire.api.server.svid.v1.MintX509SVIDRequest
+	6,  // 18: spire.api.server.svid.v1.SVID.MintJWTSVID:input_type -> spire.api.server.svid.v1.MintJWTSVIDRequest
+	2,  // 19: spire.api.server.svid.v1.SVID.MintWITSVID:input_type -> spire.api.server.svid.v1.MintWITSVIDRequest
+	4,  // 20: spire.api.server.svid.v1.SVID.MintWAG:input_type -> spire.api.server.svid.v1.MintWAGRequest
+	8,  // 21: spire.api.server.svid.v1.SVID.BatchNewX509SVID:input_type -> spire.api.server.svid.v1.BatchNewX509SVIDRequest
+	10, // 22: spire.api.server.svid.v1.SVID.NewJWTSVID:input_type -> spire.api.server.svid.v1.NewJWTSVIDRequest
+	11, // 23: spire.api.server.svid.v1.SVID.BatchNewWITSVID:input_type -> spire.api.server.svid.v1.BatchNewWITSVIDRequest
+	14, // 24: spire.api.server.svid.v1.SVID.NewWAG:input_type -> spire.api.server.svid.v1.NewWAGRequest
+	16, // 25: spire.api.server.svid.v1.SVID.NewDownstreamX509CA:input_type -> spire.api.server.svid.v1.NewDownstreamX509CARequest
+	1,  // 26: spire.api.server.svid.v1.SVID.MintX509SVID:output_type -> spire.api.server.svid.v1.MintX509SVIDResponse
+	7,  // 27: spire.api.server.svid.v1.SVID.MintJWTSVID:output_type -> spire.api.server.svid.v1.MintJWTSVIDResponse
+	3,  // 28: spire.api.server.svid.v1.SVID.MintWITSVID:output_type -> spire.api.server.svid.v1.MintWITSVIDResponse
+	5,  // 29: spire.api.server.svid.v1.SVID.MintWAG:output_type -> spire.api.server.svid.v1.MintWAGResponse
+	9,  // 30: spire.api.server.svid.v1.SVID.BatchNewX509SVID:output_type -> spire.api.server.svid.v1.BatchNewX509SVIDResponse
+	13, // 31: spire.api.server.svid.v1.SVID.NewJWTSVID:output_type -> spire.api.server.svid.v1.NewJWTSVIDResponse
+	12, // 32: spire.api.server.svid.v1.SVID.BatchNewWITSVID:output_type -> spire.api.server.svid.v1.BatchNewWITSVIDResponse
+	15, // 33: spire.api.server.svid.v1.SVID.NewWAG:output_type -> spire.api.server.svid.v1.NewWAGResponse
+	17, // 34: spire.api.server.svid.v1.SVID.NewDownstreamX509CA:output_type -> spire.api.server.svid.v1.NewDownstreamX509CAResponse
+	26, // [26:35] is the sub-list for method output_type
+	17, // [17:26] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_spire_api_server_svid_v1_svid_proto_init() }
@@ -1135,7 +1409,7 @@ func file_spire_api_server_svid_v1_svid_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_spire_api_server_svid_v1_svid_proto_rawDesc), len(file_spire_api_server_svid_v1_svid_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   18,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

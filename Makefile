@@ -30,6 +30,7 @@ protos := \
 	proto/spire/api/types/status.proto \
 	proto/spire/api/types/x509svid.proto \
 	proto/spire/api/types/witsvid.proto \
+	proto/spire/api/types/wag.proto \
 
 
 apiprotos := \
