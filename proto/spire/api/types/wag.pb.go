@@ -34,7 +34,11 @@ type WAG struct {
 	// Expiration timestamp (seconds since Unix epoch).
 	ExpiresAt int64 `protobuf:"varint,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
 	// Issuance timestamp (seconds since Unix epoch).
-	IssuedAt      int64 `protobuf:"varint,4,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
+	IssuedAt int64 `protobuf:"varint,4,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
+	// The scope values granted in the WAG. This may be a subset of the
+	// requested scope, as the server may remove scope values it is not
+	// willing to grant. Empty if the WAG carries no scope claim.
+	Scope         []string `protobuf:"bytes,5,rep,name=scope,proto3" json:"scope,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -97,17 +101,25 @@ func (x *WAG) GetIssuedAt() int64 {
 	return 0
 }
 
+func (x *WAG) GetScope() []string {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
 var File_spire_api_types_wag_proto protoreflect.FileDescriptor
 
 const file_spire_api_types_wag_proto_rawDesc = "" +
 	"\n" +
-	"\x19spire/api/types/wag.proto\x12\x0fspire.api.types\x1a\x1espire/api/types/spiffeid.proto\"\x82\x01\n" +
+	"\x19spire/api/types/wag.proto\x12\x0fspire.api.types\x1a\x1espire/api/types/spiffeid.proto\"\x98\x01\n" +
 	"\x03WAG\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12)\n" +
 	"\x02id\x18\x02 \x01(\v2\x19.spire.api.types.SPIFFEIDR\x02id\x12\x1d\n" +
 	"\n" +
 	"expires_at\x18\x03 \x01(\x03R\texpiresAt\x12\x1b\n" +
-	"\tissued_at\x18\x04 \x01(\x03R\bissuedAtB7Z5github.com/spiffe/spire-api-sdk/proto/spire/api/typesb\x06proto3"
+	"\tissued_at\x18\x04 \x01(\x03R\bissuedAt\x12\x14\n" +
+	"\x05scope\x18\x05 \x03(\tR\x05scopeB7Z5github.com/spiffe/spire-api-sdk/proto/spire/api/typesb\x06proto3"
 
 var (
 	file_spire_api_types_wag_proto_rawDescOnce sync.Once

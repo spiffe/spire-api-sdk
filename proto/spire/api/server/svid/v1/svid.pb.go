@@ -257,7 +257,8 @@ type MintWAGRequest struct {
 	Audience string `protobuf:"bytes,2,opt,name=audience,proto3" json:"audience,omitempty"`
 	// Optional. Scope values to include in the WAG. Each value must be a
 	// valid scope token as defined in RFC 6749 section 3.3. They are joined
-	// with spaces in the scope claim.
+	// with spaces in the scope claim. The server may grant a subset of the
+	// requested scope; the granted scope is returned in the WAG.
 	Scope []string `protobuf:"bytes,3,rep,name=scope,proto3" json:"scope,omitempty"`
 	// Desired TTL of the WAG, in seconds. The server default will be used
 	// if unset. The TTL is advisory only. The actual lifetime of the WAG
@@ -785,7 +786,8 @@ type NewWAGRequest struct {
 	Audience string `protobuf:"bytes,2,opt,name=audience,proto3" json:"audience,omitempty"`
 	// Optional. Scope values to include in the WAG. Each value must be a
 	// valid scope token as defined in RFC 6749 section 3.3. They are joined
-	// with spaces in the scope claim.
+	// with spaces in the scope claim. The server may grant a subset of the
+	// requested scope; the granted scope is returned in the WAG.
 	Scope         []string `protobuf:"bytes,3,rep,name=scope,proto3" json:"scope,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

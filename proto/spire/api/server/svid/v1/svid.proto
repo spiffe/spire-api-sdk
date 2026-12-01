@@ -117,7 +117,8 @@ message MintWAGRequest {
 
     // Optional. Scope values to include in the WAG. Each value must be a
     // valid scope token as defined in RFC 6749 section 3.3. They are joined
-    // with spaces in the scope claim.
+    // with spaces in the scope claim. The server may grant a subset of the
+    // requested scope; the granted scope is returned in the WAG.
     repeated string scope = 3;
 
     // Desired TTL of the WAG, in seconds. The server default will be used
@@ -220,7 +221,8 @@ message NewWAGRequest {
 
     // Optional. Scope values to include in the WAG. Each value must be a
     // valid scope token as defined in RFC 6749 section 3.3. They are joined
-    // with spaces in the scope claim.
+    // with spaces in the scope claim. The server may grant a subset of the
+    // requested scope; the granted scope is returned in the WAG.
     repeated string scope = 3;
 }
 

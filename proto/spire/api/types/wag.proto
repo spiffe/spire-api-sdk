@@ -21,4 +21,9 @@ message WAG {
 
     // Issuance timestamp (seconds since Unix epoch).
     int64 issued_at = 4;
+
+    // The scope values granted in the WAG. This may be a subset of the
+    // requested scope, as the server may remove scope values it is not
+    // willing to grant. Empty if the WAG carries no scope claim.
+    repeated string scope = 5;
 }
