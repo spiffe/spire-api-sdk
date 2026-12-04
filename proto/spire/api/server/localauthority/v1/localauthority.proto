@@ -145,6 +145,43 @@ service LocalAuthority {
         // has been prepared but not activated yet), a FailedPrecondition
         // error will be returned.
         rpc RevokeWITAuthority(RevokeWITAuthorityRequest) returns (RevokeWITAuthorityResponse);
+
+        // GetWAGAuthorityState returns the state of all locally configured
+        // WAG (Workload Authorization Grant) authorities.
+        rpc GetWAGAuthorityState(GetWAGAuthorityStateRequest) returns (GetWAGAuthorityStateResponse);
+
+        // PrepareWAGAuthority prepares a new WAG authority for use by
+        // generating a new key and injecting it into the bundle. This action
+        // will propagate the new public key to all servers in the cluster.
+        rpc PrepareWAGAuthority(PrepareWAGAuthorityRequest) returns (PrepareWAGAuthorityResponse);
+
+        // ActivateWAGAuthority activates a prepared WAG authority for use,
+        // which will cause it to be used for all WAG signing operations
+        // serviced by this server going forward. If a new WAG authority has
+        // not already been prepared, a FailedPrecondition error will be returned.
+        rpc ActivateWAGAuthority(ActivateWAGAuthorityRequest) returns (ActivateWAGAuthorityResponse);
+
+        // TaintWAGAuthority marks the previously active WAG authority as
+        // being tainted. The result of this action will be observed
+        // cluster-wide.
+        // The WAG authority to taint is identified using the authority ID of
+        // the old WAG authority.
+        //
+        // If a previously active WAG authority does not exist (e.g. if one
+        // has been prepared but not activated yet), a FailedPrecondition
+        // error will be returned.
+        rpc TaintWAGAuthority(TaintWAGAuthorityRequest) returns (TaintWAGAuthorityResponse);
+
+        // RevokeWAGAuthority revokes the previously active WAG authority by
+        // removing it from the bundle and propagating this update throughout
+        // the cluster.
+        // The WAG authority to revoke is identified using the authority ID of
+        // the old WAG authority.
+        //
+        // If a previously active WAG authority does not exist (e.g. if one
+        // has been prepared but not activated yet), a FailedPrecondition
+        // error will be returned.
+        rpc RevokeWAGAuthority(RevokeWAGAuthorityRequest) returns (RevokeWAGAuthorityResponse);
 }
 
 message GetJWTAuthorityStateRequest {}
@@ -324,6 +361,56 @@ message RevokeWITAuthorityRequest {
 }
 
 message RevokeWITAuthorityResponse {
+        AuthorityState revoked_authority = 1;
+}
+
+message GetWAGAuthorityStateRequest {}
+
+message GetWAGAuthorityStateResponse {
+        // Authority currently being used for signing operations.
+        AuthorityState active = 1;
+
+        // Authority added on bundle but is not used yet.
+        AuthorityState prepared = 2;
+
+        // Authority in that was previously used for signing operations,
+        // but it is not longer.
+        AuthorityState old = 3;
+}
+
+message PrepareWAGAuthorityRequest {}
+
+message PrepareWAGAuthorityResponse {
+        AuthorityState prepared_authority = 1;
+}
+
+message ActivateWAGAuthorityRequest {
+        // The authority ID of the local authority WAG authority to activate.
+        // This is the WAG Key ID.
+        string authority_id = 1;
+}
+
+message ActivateWAGAuthorityResponse {
+        AuthorityState activated_authority = 1;
+}
+
+message TaintWAGAuthorityRequest {
+        // The authority ID of the local authority WAG authority to taint.
+        // This is the WAG Key ID.
+        string authority_id = 1;
+}
+
+message TaintWAGAuthorityResponse {
+        AuthorityState tainted_authority = 1;
+}
+
+message RevokeWAGAuthorityRequest {
+        // The authority ID of the local authority WAG authority to revoke.
+        // This is the WAG Key ID.
+        string authority_id = 1;
+}
+
+message RevokeWAGAuthorityResponse {
         AuthorityState revoked_authority = 1;
 }
 

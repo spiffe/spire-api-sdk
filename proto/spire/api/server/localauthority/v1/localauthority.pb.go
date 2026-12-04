@@ -1561,6 +1561,456 @@ func (x *RevokeWITAuthorityResponse) GetRevokedAuthority() *AuthorityState {
 	return nil
 }
 
+type GetWAGAuthorityStateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetWAGAuthorityStateRequest) Reset() {
+	*x = GetWAGAuthorityStateRequest{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetWAGAuthorityStateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetWAGAuthorityStateRequest) ProtoMessage() {}
+
+func (x *GetWAGAuthorityStateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetWAGAuthorityStateRequest.ProtoReflect.Descriptor instead.
+func (*GetWAGAuthorityStateRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{34}
+}
+
+type GetWAGAuthorityStateResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Authority currently being used for signing operations.
+	Active *AuthorityState `protobuf:"bytes,1,opt,name=active,proto3" json:"active,omitempty"`
+	// Authority added on bundle but is not used yet.
+	Prepared *AuthorityState `protobuf:"bytes,2,opt,name=prepared,proto3" json:"prepared,omitempty"`
+	// Authority in that was previously used for signing operations,
+	// but it is not longer.
+	Old           *AuthorityState `protobuf:"bytes,3,opt,name=old,proto3" json:"old,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetWAGAuthorityStateResponse) Reset() {
+	*x = GetWAGAuthorityStateResponse{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetWAGAuthorityStateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetWAGAuthorityStateResponse) ProtoMessage() {}
+
+func (x *GetWAGAuthorityStateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetWAGAuthorityStateResponse.ProtoReflect.Descriptor instead.
+func (*GetWAGAuthorityStateResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *GetWAGAuthorityStateResponse) GetActive() *AuthorityState {
+	if x != nil {
+		return x.Active
+	}
+	return nil
+}
+
+func (x *GetWAGAuthorityStateResponse) GetPrepared() *AuthorityState {
+	if x != nil {
+		return x.Prepared
+	}
+	return nil
+}
+
+func (x *GetWAGAuthorityStateResponse) GetOld() *AuthorityState {
+	if x != nil {
+		return x.Old
+	}
+	return nil
+}
+
+type PrepareWAGAuthorityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrepareWAGAuthorityRequest) Reset() {
+	*x = PrepareWAGAuthorityRequest{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrepareWAGAuthorityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrepareWAGAuthorityRequest) ProtoMessage() {}
+
+func (x *PrepareWAGAuthorityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrepareWAGAuthorityRequest.ProtoReflect.Descriptor instead.
+func (*PrepareWAGAuthorityRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{36}
+}
+
+type PrepareWAGAuthorityResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	PreparedAuthority *AuthorityState        `protobuf:"bytes,1,opt,name=prepared_authority,json=preparedAuthority,proto3" json:"prepared_authority,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *PrepareWAGAuthorityResponse) Reset() {
+	*x = PrepareWAGAuthorityResponse{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrepareWAGAuthorityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrepareWAGAuthorityResponse) ProtoMessage() {}
+
+func (x *PrepareWAGAuthorityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrepareWAGAuthorityResponse.ProtoReflect.Descriptor instead.
+func (*PrepareWAGAuthorityResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *PrepareWAGAuthorityResponse) GetPreparedAuthority() *AuthorityState {
+	if x != nil {
+		return x.PreparedAuthority
+	}
+	return nil
+}
+
+type ActivateWAGAuthorityRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The authority ID of the local authority WAG authority to activate.
+	// This is the WAG Key ID.
+	AuthorityId   string `protobuf:"bytes,1,opt,name=authority_id,json=authorityId,proto3" json:"authority_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActivateWAGAuthorityRequest) Reset() {
+	*x = ActivateWAGAuthorityRequest{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivateWAGAuthorityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivateWAGAuthorityRequest) ProtoMessage() {}
+
+func (x *ActivateWAGAuthorityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivateWAGAuthorityRequest.ProtoReflect.Descriptor instead.
+func (*ActivateWAGAuthorityRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *ActivateWAGAuthorityRequest) GetAuthorityId() string {
+	if x != nil {
+		return x.AuthorityId
+	}
+	return ""
+}
+
+type ActivateWAGAuthorityResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ActivatedAuthority *AuthorityState        `protobuf:"bytes,1,opt,name=activated_authority,json=activatedAuthority,proto3" json:"activated_authority,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ActivateWAGAuthorityResponse) Reset() {
+	*x = ActivateWAGAuthorityResponse{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivateWAGAuthorityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivateWAGAuthorityResponse) ProtoMessage() {}
+
+func (x *ActivateWAGAuthorityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivateWAGAuthorityResponse.ProtoReflect.Descriptor instead.
+func (*ActivateWAGAuthorityResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ActivateWAGAuthorityResponse) GetActivatedAuthority() *AuthorityState {
+	if x != nil {
+		return x.ActivatedAuthority
+	}
+	return nil
+}
+
+type TaintWAGAuthorityRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The authority ID of the local authority WAG authority to taint.
+	// This is the WAG Key ID.
+	AuthorityId   string `protobuf:"bytes,1,opt,name=authority_id,json=authorityId,proto3" json:"authority_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaintWAGAuthorityRequest) Reset() {
+	*x = TaintWAGAuthorityRequest{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaintWAGAuthorityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaintWAGAuthorityRequest) ProtoMessage() {}
+
+func (x *TaintWAGAuthorityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaintWAGAuthorityRequest.ProtoReflect.Descriptor instead.
+func (*TaintWAGAuthorityRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *TaintWAGAuthorityRequest) GetAuthorityId() string {
+	if x != nil {
+		return x.AuthorityId
+	}
+	return ""
+}
+
+type TaintWAGAuthorityResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TaintedAuthority *AuthorityState        `protobuf:"bytes,1,opt,name=tainted_authority,json=taintedAuthority,proto3" json:"tainted_authority,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *TaintWAGAuthorityResponse) Reset() {
+	*x = TaintWAGAuthorityResponse{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaintWAGAuthorityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaintWAGAuthorityResponse) ProtoMessage() {}
+
+func (x *TaintWAGAuthorityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaintWAGAuthorityResponse.ProtoReflect.Descriptor instead.
+func (*TaintWAGAuthorityResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *TaintWAGAuthorityResponse) GetTaintedAuthority() *AuthorityState {
+	if x != nil {
+		return x.TaintedAuthority
+	}
+	return nil
+}
+
+type RevokeWAGAuthorityRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The authority ID of the local authority WAG authority to revoke.
+	// This is the WAG Key ID.
+	AuthorityId   string `protobuf:"bytes,1,opt,name=authority_id,json=authorityId,proto3" json:"authority_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevokeWAGAuthorityRequest) Reset() {
+	*x = RevokeWAGAuthorityRequest{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevokeWAGAuthorityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevokeWAGAuthorityRequest) ProtoMessage() {}
+
+func (x *RevokeWAGAuthorityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevokeWAGAuthorityRequest.ProtoReflect.Descriptor instead.
+func (*RevokeWAGAuthorityRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *RevokeWAGAuthorityRequest) GetAuthorityId() string {
+	if x != nil {
+		return x.AuthorityId
+	}
+	return ""
+}
+
+type RevokeWAGAuthorityResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	RevokedAuthority *AuthorityState        `protobuf:"bytes,1,opt,name=revoked_authority,json=revokedAuthority,proto3" json:"revoked_authority,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RevokeWAGAuthorityResponse) Reset() {
+	*x = RevokeWAGAuthorityResponse{}
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevokeWAGAuthorityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevokeWAGAuthorityResponse) ProtoMessage() {}
+
+func (x *RevokeWAGAuthorityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevokeWAGAuthorityResponse.ProtoReflect.Descriptor instead.
+func (*RevokeWAGAuthorityResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *RevokeWAGAuthorityResponse) GetRevokedAuthority() *AuthorityState {
+	if x != nil {
+		return x.RevokedAuthority
+	}
+	return nil
+}
+
 type AuthorityState struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The authority ID.
@@ -1576,7 +2026,7 @@ type AuthorityState struct {
 
 func (x *AuthorityState) Reset() {
 	*x = AuthorityState{}
-	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[34]
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1588,7 +2038,7 @@ func (x *AuthorityState) String() string {
 func (*AuthorityState) ProtoMessage() {}
 
 func (x *AuthorityState) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[34]
+	mi := &file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1601,7 +2051,7 @@ func (x *AuthorityState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorityState.ProtoReflect.Descriptor instead.
 func (*AuthorityState) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{34}
+	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *AuthorityState) GetAuthorityId() string {
@@ -1697,12 +2147,32 @@ const file_spire_api_server_localauthority_v1_localauthority_proto_rawDesc = "" 
 	"\x19RevokeWITAuthorityRequest\x12!\n" +
 	"\fauthority_id\x18\x01 \x01(\tR\vauthorityId\"}\n" +
 	"\x1aRevokeWITAuthorityResponse\x12_\n" +
+	"\x11revoked_authority\x18\x01 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\x10revokedAuthority\"\x1d\n" +
+	"\x1bGetWAGAuthorityStateRequest\"\x80\x02\n" +
+	"\x1cGetWAGAuthorityStateResponse\x12J\n" +
+	"\x06active\x18\x01 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\x06active\x12N\n" +
+	"\bprepared\x18\x02 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\bprepared\x12D\n" +
+	"\x03old\x18\x03 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\x03old\"\x1c\n" +
+	"\x1aPrepareWAGAuthorityRequest\"\x80\x01\n" +
+	"\x1bPrepareWAGAuthorityResponse\x12a\n" +
+	"\x12prepared_authority\x18\x01 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\x11preparedAuthority\"@\n" +
+	"\x1bActivateWAGAuthorityRequest\x12!\n" +
+	"\fauthority_id\x18\x01 \x01(\tR\vauthorityId\"\x83\x01\n" +
+	"\x1cActivateWAGAuthorityResponse\x12c\n" +
+	"\x13activated_authority\x18\x01 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\x12activatedAuthority\"=\n" +
+	"\x18TaintWAGAuthorityRequest\x12!\n" +
+	"\fauthority_id\x18\x01 \x01(\tR\vauthorityId\"|\n" +
+	"\x19TaintWAGAuthorityResponse\x12_\n" +
+	"\x11tainted_authority\x18\x01 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\x10taintedAuthority\">\n" +
+	"\x19RevokeWAGAuthorityRequest\x12!\n" +
+	"\fauthority_id\x18\x01 \x01(\tR\vauthorityId\"}\n" +
+	"\x1aRevokeWAGAuthorityResponse\x12_\n" +
 	"\x11revoked_authority\x18\x01 \x01(\v22.spire.api.server.localauthority.v1.AuthorityStateR\x10revokedAuthority\"\x9c\x01\n" +
 	"\x0eAuthorityState\x12!\n" +
 	"\fauthority_id\x18\x01 \x01(\tR\vauthorityId\x12\x1d\n" +
 	"\n" +
 	"expires_at\x18\x02 \x01(\x03R\texpiresAt\x12H\n" +
-	"!upstream_authority_subject_key_id\x18\x03 \x01(\tR\x1dupstreamAuthoritySubjectKeyId2\xec\x14\n" +
+	"!upstream_authority_subject_key_id\x18\x03 \x01(\tR\x1dupstreamAuthoritySubjectKeyId2\xe6\x1a\n" +
 	"\x0eLocalAuthority\x12\x99\x01\n" +
 	"\x14GetJWTAuthorityState\x12?.spire.api.server.localauthority.v1.GetJWTAuthorityStateRequest\x1a@.spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse\x12\x96\x01\n" +
 	"\x13PrepareJWTAuthority\x12>.spire.api.server.localauthority.v1.PrepareJWTAuthorityRequest\x1a?.spire.api.server.localauthority.v1.PrepareJWTAuthorityResponse\x12\x99\x01\n" +
@@ -1720,7 +2190,12 @@ const file_spire_api_server_localauthority_v1_localauthority_proto_rawDesc = "" 
 	"\x13PrepareWITAuthority\x12>.spire.api.server.localauthority.v1.PrepareWITAuthorityRequest\x1a?.spire.api.server.localauthority.v1.PrepareWITAuthorityResponse\x12\x99\x01\n" +
 	"\x14ActivateWITAuthority\x12?.spire.api.server.localauthority.v1.ActivateWITAuthorityRequest\x1a@.spire.api.server.localauthority.v1.ActivateWITAuthorityResponse\x12\x90\x01\n" +
 	"\x11TaintWITAuthority\x12<.spire.api.server.localauthority.v1.TaintWITAuthorityRequest\x1a=.spire.api.server.localauthority.v1.TaintWITAuthorityResponse\x12\x93\x01\n" +
-	"\x12RevokeWITAuthority\x12=.spire.api.server.localauthority.v1.RevokeWITAuthorityRequest\x1a>.spire.api.server.localauthority.v1.RevokeWITAuthorityResponseB[ZYgithub.com/spiffe/spire-api-sdk/proto/spire/api/server/localauthority/v1;localauthorityv1b\x06proto3"
+	"\x12RevokeWITAuthority\x12=.spire.api.server.localauthority.v1.RevokeWITAuthorityRequest\x1a>.spire.api.server.localauthority.v1.RevokeWITAuthorityResponse\x12\x99\x01\n" +
+	"\x14GetWAGAuthorityState\x12?.spire.api.server.localauthority.v1.GetWAGAuthorityStateRequest\x1a@.spire.api.server.localauthority.v1.GetWAGAuthorityStateResponse\x12\x96\x01\n" +
+	"\x13PrepareWAGAuthority\x12>.spire.api.server.localauthority.v1.PrepareWAGAuthorityRequest\x1a?.spire.api.server.localauthority.v1.PrepareWAGAuthorityResponse\x12\x99\x01\n" +
+	"\x14ActivateWAGAuthority\x12?.spire.api.server.localauthority.v1.ActivateWAGAuthorityRequest\x1a@.spire.api.server.localauthority.v1.ActivateWAGAuthorityResponse\x12\x90\x01\n" +
+	"\x11TaintWAGAuthority\x12<.spire.api.server.localauthority.v1.TaintWAGAuthorityRequest\x1a=.spire.api.server.localauthority.v1.TaintWAGAuthorityResponse\x12\x93\x01\n" +
+	"\x12RevokeWAGAuthority\x12=.spire.api.server.localauthority.v1.RevokeWAGAuthorityRequest\x1a>.spire.api.server.localauthority.v1.RevokeWAGAuthorityResponseB[ZYgithub.com/spiffe/spire-api-sdk/proto/spire/api/server/localauthority/v1;localauthorityv1b\x06proto3"
 
 var (
 	file_spire_api_server_localauthority_v1_localauthority_proto_rawDescOnce sync.Once
@@ -1734,7 +2209,7 @@ func file_spire_api_server_localauthority_v1_localauthority_proto_rawDescGZIP() 
 	return file_spire_api_server_localauthority_v1_localauthority_proto_rawDescData
 }
 
-var file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_spire_api_server_localauthority_v1_localauthority_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
 var file_spire_api_server_localauthority_v1_localauthority_proto_goTypes = []any{
 	(*GetJWTAuthorityStateRequest)(nil),         // 0: spire.api.server.localauthority.v1.GetJWTAuthorityStateRequest
 	(*GetJWTAuthorityStateResponse)(nil),        // 1: spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse
@@ -1770,69 +2245,96 @@ var file_spire_api_server_localauthority_v1_localauthority_proto_goTypes = []any
 	(*TaintWITAuthorityResponse)(nil),           // 31: spire.api.server.localauthority.v1.TaintWITAuthorityResponse
 	(*RevokeWITAuthorityRequest)(nil),           // 32: spire.api.server.localauthority.v1.RevokeWITAuthorityRequest
 	(*RevokeWITAuthorityResponse)(nil),          // 33: spire.api.server.localauthority.v1.RevokeWITAuthorityResponse
-	(*AuthorityState)(nil),                      // 34: spire.api.server.localauthority.v1.AuthorityState
+	(*GetWAGAuthorityStateRequest)(nil),         // 34: spire.api.server.localauthority.v1.GetWAGAuthorityStateRequest
+	(*GetWAGAuthorityStateResponse)(nil),        // 35: spire.api.server.localauthority.v1.GetWAGAuthorityStateResponse
+	(*PrepareWAGAuthorityRequest)(nil),          // 36: spire.api.server.localauthority.v1.PrepareWAGAuthorityRequest
+	(*PrepareWAGAuthorityResponse)(nil),         // 37: spire.api.server.localauthority.v1.PrepareWAGAuthorityResponse
+	(*ActivateWAGAuthorityRequest)(nil),         // 38: spire.api.server.localauthority.v1.ActivateWAGAuthorityRequest
+	(*ActivateWAGAuthorityResponse)(nil),        // 39: spire.api.server.localauthority.v1.ActivateWAGAuthorityResponse
+	(*TaintWAGAuthorityRequest)(nil),            // 40: spire.api.server.localauthority.v1.TaintWAGAuthorityRequest
+	(*TaintWAGAuthorityResponse)(nil),           // 41: spire.api.server.localauthority.v1.TaintWAGAuthorityResponse
+	(*RevokeWAGAuthorityRequest)(nil),           // 42: spire.api.server.localauthority.v1.RevokeWAGAuthorityRequest
+	(*RevokeWAGAuthorityResponse)(nil),          // 43: spire.api.server.localauthority.v1.RevokeWAGAuthorityResponse
+	(*AuthorityState)(nil),                      // 44: spire.api.server.localauthority.v1.AuthorityState
 }
 var file_spire_api_server_localauthority_v1_localauthority_proto_depIdxs = []int32{
-	34, // 0: spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse.active:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 1: spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse.prepared:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 2: spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse.old:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 3: spire.api.server.localauthority.v1.PrepareJWTAuthorityResponse.prepared_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 4: spire.api.server.localauthority.v1.ActivateJWTAuthorityResponse.activated_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 5: spire.api.server.localauthority.v1.TaintJWTAuthorityResponse.tainted_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 6: spire.api.server.localauthority.v1.RevokeJWTAuthorityResponse.revoked_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 7: spire.api.server.localauthority.v1.GetX509AuthorityStateResponse.active:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 8: spire.api.server.localauthority.v1.GetX509AuthorityStateResponse.prepared:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 9: spire.api.server.localauthority.v1.GetX509AuthorityStateResponse.old:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 10: spire.api.server.localauthority.v1.PrepareX509AuthorityResponse.prepared_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 11: spire.api.server.localauthority.v1.ActivateX509AuthorityResponse.activated_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 12: spire.api.server.localauthority.v1.TaintX509AuthorityResponse.tainted_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 13: spire.api.server.localauthority.v1.RevokeX509AuthorityResponse.revoked_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 14: spire.api.server.localauthority.v1.GetWITAuthorityStateResponse.active:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 15: spire.api.server.localauthority.v1.GetWITAuthorityStateResponse.prepared:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 16: spire.api.server.localauthority.v1.GetWITAuthorityStateResponse.old:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 17: spire.api.server.localauthority.v1.PrepareWITAuthorityResponse.prepared_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 18: spire.api.server.localauthority.v1.ActivateWITAuthorityResponse.activated_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 19: spire.api.server.localauthority.v1.TaintWITAuthorityResponse.tainted_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	34, // 20: spire.api.server.localauthority.v1.RevokeWITAuthorityResponse.revoked_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
-	0,  // 21: spire.api.server.localauthority.v1.LocalAuthority.GetJWTAuthorityState:input_type -> spire.api.server.localauthority.v1.GetJWTAuthorityStateRequest
-	2,  // 22: spire.api.server.localauthority.v1.LocalAuthority.PrepareJWTAuthority:input_type -> spire.api.server.localauthority.v1.PrepareJWTAuthorityRequest
-	4,  // 23: spire.api.server.localauthority.v1.LocalAuthority.ActivateJWTAuthority:input_type -> spire.api.server.localauthority.v1.ActivateJWTAuthorityRequest
-	6,  // 24: spire.api.server.localauthority.v1.LocalAuthority.TaintJWTAuthority:input_type -> spire.api.server.localauthority.v1.TaintJWTAuthorityRequest
-	8,  // 25: spire.api.server.localauthority.v1.LocalAuthority.RevokeJWTAuthority:input_type -> spire.api.server.localauthority.v1.RevokeJWTAuthorityRequest
-	10, // 26: spire.api.server.localauthority.v1.LocalAuthority.GetX509AuthorityState:input_type -> spire.api.server.localauthority.v1.GetX509AuthorityStateRequest
-	12, // 27: spire.api.server.localauthority.v1.LocalAuthority.PrepareX509Authority:input_type -> spire.api.server.localauthority.v1.PrepareX509AuthorityRequest
-	14, // 28: spire.api.server.localauthority.v1.LocalAuthority.ActivateX509Authority:input_type -> spire.api.server.localauthority.v1.ActivateX509AuthorityRequest
-	16, // 29: spire.api.server.localauthority.v1.LocalAuthority.TaintX509Authority:input_type -> spire.api.server.localauthority.v1.TaintX509AuthorityRequest
-	18, // 30: spire.api.server.localauthority.v1.LocalAuthority.TaintX509UpstreamAuthority:input_type -> spire.api.server.localauthority.v1.TaintX509UpstreamAuthorityRequest
-	22, // 31: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509Authority:input_type -> spire.api.server.localauthority.v1.RevokeX509AuthorityRequest
-	20, // 32: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509UpstreamAuthority:input_type -> spire.api.server.localauthority.v1.RevokeX509UpstreamAuthorityRequest
-	24, // 33: spire.api.server.localauthority.v1.LocalAuthority.GetWITAuthorityState:input_type -> spire.api.server.localauthority.v1.GetWITAuthorityStateRequest
-	26, // 34: spire.api.server.localauthority.v1.LocalAuthority.PrepareWITAuthority:input_type -> spire.api.server.localauthority.v1.PrepareWITAuthorityRequest
-	28, // 35: spire.api.server.localauthority.v1.LocalAuthority.ActivateWITAuthority:input_type -> spire.api.server.localauthority.v1.ActivateWITAuthorityRequest
-	30, // 36: spire.api.server.localauthority.v1.LocalAuthority.TaintWITAuthority:input_type -> spire.api.server.localauthority.v1.TaintWITAuthorityRequest
-	32, // 37: spire.api.server.localauthority.v1.LocalAuthority.RevokeWITAuthority:input_type -> spire.api.server.localauthority.v1.RevokeWITAuthorityRequest
-	1,  // 38: spire.api.server.localauthority.v1.LocalAuthority.GetJWTAuthorityState:output_type -> spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse
-	3,  // 39: spire.api.server.localauthority.v1.LocalAuthority.PrepareJWTAuthority:output_type -> spire.api.server.localauthority.v1.PrepareJWTAuthorityResponse
-	5,  // 40: spire.api.server.localauthority.v1.LocalAuthority.ActivateJWTAuthority:output_type -> spire.api.server.localauthority.v1.ActivateJWTAuthorityResponse
-	7,  // 41: spire.api.server.localauthority.v1.LocalAuthority.TaintJWTAuthority:output_type -> spire.api.server.localauthority.v1.TaintJWTAuthorityResponse
-	9,  // 42: spire.api.server.localauthority.v1.LocalAuthority.RevokeJWTAuthority:output_type -> spire.api.server.localauthority.v1.RevokeJWTAuthorityResponse
-	11, // 43: spire.api.server.localauthority.v1.LocalAuthority.GetX509AuthorityState:output_type -> spire.api.server.localauthority.v1.GetX509AuthorityStateResponse
-	13, // 44: spire.api.server.localauthority.v1.LocalAuthority.PrepareX509Authority:output_type -> spire.api.server.localauthority.v1.PrepareX509AuthorityResponse
-	15, // 45: spire.api.server.localauthority.v1.LocalAuthority.ActivateX509Authority:output_type -> spire.api.server.localauthority.v1.ActivateX509AuthorityResponse
-	17, // 46: spire.api.server.localauthority.v1.LocalAuthority.TaintX509Authority:output_type -> spire.api.server.localauthority.v1.TaintX509AuthorityResponse
-	19, // 47: spire.api.server.localauthority.v1.LocalAuthority.TaintX509UpstreamAuthority:output_type -> spire.api.server.localauthority.v1.TaintX509UpstreamAuthorityResponse
-	23, // 48: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509Authority:output_type -> spire.api.server.localauthority.v1.RevokeX509AuthorityResponse
-	21, // 49: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509UpstreamAuthority:output_type -> spire.api.server.localauthority.v1.RevokeX509UpstreamAuthorityResponse
-	25, // 50: spire.api.server.localauthority.v1.LocalAuthority.GetWITAuthorityState:output_type -> spire.api.server.localauthority.v1.GetWITAuthorityStateResponse
-	27, // 51: spire.api.server.localauthority.v1.LocalAuthority.PrepareWITAuthority:output_type -> spire.api.server.localauthority.v1.PrepareWITAuthorityResponse
-	29, // 52: spire.api.server.localauthority.v1.LocalAuthority.ActivateWITAuthority:output_type -> spire.api.server.localauthority.v1.ActivateWITAuthorityResponse
-	31, // 53: spire.api.server.localauthority.v1.LocalAuthority.TaintWITAuthority:output_type -> spire.api.server.localauthority.v1.TaintWITAuthorityResponse
-	33, // 54: spire.api.server.localauthority.v1.LocalAuthority.RevokeWITAuthority:output_type -> spire.api.server.localauthority.v1.RevokeWITAuthorityResponse
-	38, // [38:55] is the sub-list for method output_type
-	21, // [21:38] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	44, // 0: spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse.active:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 1: spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse.prepared:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 2: spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse.old:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 3: spire.api.server.localauthority.v1.PrepareJWTAuthorityResponse.prepared_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 4: spire.api.server.localauthority.v1.ActivateJWTAuthorityResponse.activated_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 5: spire.api.server.localauthority.v1.TaintJWTAuthorityResponse.tainted_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 6: spire.api.server.localauthority.v1.RevokeJWTAuthorityResponse.revoked_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 7: spire.api.server.localauthority.v1.GetX509AuthorityStateResponse.active:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 8: spire.api.server.localauthority.v1.GetX509AuthorityStateResponse.prepared:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 9: spire.api.server.localauthority.v1.GetX509AuthorityStateResponse.old:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 10: spire.api.server.localauthority.v1.PrepareX509AuthorityResponse.prepared_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 11: spire.api.server.localauthority.v1.ActivateX509AuthorityResponse.activated_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 12: spire.api.server.localauthority.v1.TaintX509AuthorityResponse.tainted_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 13: spire.api.server.localauthority.v1.RevokeX509AuthorityResponse.revoked_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 14: spire.api.server.localauthority.v1.GetWITAuthorityStateResponse.active:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 15: spire.api.server.localauthority.v1.GetWITAuthorityStateResponse.prepared:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 16: spire.api.server.localauthority.v1.GetWITAuthorityStateResponse.old:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 17: spire.api.server.localauthority.v1.PrepareWITAuthorityResponse.prepared_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 18: spire.api.server.localauthority.v1.ActivateWITAuthorityResponse.activated_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 19: spire.api.server.localauthority.v1.TaintWITAuthorityResponse.tainted_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 20: spire.api.server.localauthority.v1.RevokeWITAuthorityResponse.revoked_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 21: spire.api.server.localauthority.v1.GetWAGAuthorityStateResponse.active:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 22: spire.api.server.localauthority.v1.GetWAGAuthorityStateResponse.prepared:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 23: spire.api.server.localauthority.v1.GetWAGAuthorityStateResponse.old:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 24: spire.api.server.localauthority.v1.PrepareWAGAuthorityResponse.prepared_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 25: spire.api.server.localauthority.v1.ActivateWAGAuthorityResponse.activated_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 26: spire.api.server.localauthority.v1.TaintWAGAuthorityResponse.tainted_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	44, // 27: spire.api.server.localauthority.v1.RevokeWAGAuthorityResponse.revoked_authority:type_name -> spire.api.server.localauthority.v1.AuthorityState
+	0,  // 28: spire.api.server.localauthority.v1.LocalAuthority.GetJWTAuthorityState:input_type -> spire.api.server.localauthority.v1.GetJWTAuthorityStateRequest
+	2,  // 29: spire.api.server.localauthority.v1.LocalAuthority.PrepareJWTAuthority:input_type -> spire.api.server.localauthority.v1.PrepareJWTAuthorityRequest
+	4,  // 30: spire.api.server.localauthority.v1.LocalAuthority.ActivateJWTAuthority:input_type -> spire.api.server.localauthority.v1.ActivateJWTAuthorityRequest
+	6,  // 31: spire.api.server.localauthority.v1.LocalAuthority.TaintJWTAuthority:input_type -> spire.api.server.localauthority.v1.TaintJWTAuthorityRequest
+	8,  // 32: spire.api.server.localauthority.v1.LocalAuthority.RevokeJWTAuthority:input_type -> spire.api.server.localauthority.v1.RevokeJWTAuthorityRequest
+	10, // 33: spire.api.server.localauthority.v1.LocalAuthority.GetX509AuthorityState:input_type -> spire.api.server.localauthority.v1.GetX509AuthorityStateRequest
+	12, // 34: spire.api.server.localauthority.v1.LocalAuthority.PrepareX509Authority:input_type -> spire.api.server.localauthority.v1.PrepareX509AuthorityRequest
+	14, // 35: spire.api.server.localauthority.v1.LocalAuthority.ActivateX509Authority:input_type -> spire.api.server.localauthority.v1.ActivateX509AuthorityRequest
+	16, // 36: spire.api.server.localauthority.v1.LocalAuthority.TaintX509Authority:input_type -> spire.api.server.localauthority.v1.TaintX509AuthorityRequest
+	18, // 37: spire.api.server.localauthority.v1.LocalAuthority.TaintX509UpstreamAuthority:input_type -> spire.api.server.localauthority.v1.TaintX509UpstreamAuthorityRequest
+	22, // 38: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509Authority:input_type -> spire.api.server.localauthority.v1.RevokeX509AuthorityRequest
+	20, // 39: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509UpstreamAuthority:input_type -> spire.api.server.localauthority.v1.RevokeX509UpstreamAuthorityRequest
+	24, // 40: spire.api.server.localauthority.v1.LocalAuthority.GetWITAuthorityState:input_type -> spire.api.server.localauthority.v1.GetWITAuthorityStateRequest
+	26, // 41: spire.api.server.localauthority.v1.LocalAuthority.PrepareWITAuthority:input_type -> spire.api.server.localauthority.v1.PrepareWITAuthorityRequest
+	28, // 42: spire.api.server.localauthority.v1.LocalAuthority.ActivateWITAuthority:input_type -> spire.api.server.localauthority.v1.ActivateWITAuthorityRequest
+	30, // 43: spire.api.server.localauthority.v1.LocalAuthority.TaintWITAuthority:input_type -> spire.api.server.localauthority.v1.TaintWITAuthorityRequest
+	32, // 44: spire.api.server.localauthority.v1.LocalAuthority.RevokeWITAuthority:input_type -> spire.api.server.localauthority.v1.RevokeWITAuthorityRequest
+	34, // 45: spire.api.server.localauthority.v1.LocalAuthority.GetWAGAuthorityState:input_type -> spire.api.server.localauthority.v1.GetWAGAuthorityStateRequest
+	36, // 46: spire.api.server.localauthority.v1.LocalAuthority.PrepareWAGAuthority:input_type -> spire.api.server.localauthority.v1.PrepareWAGAuthorityRequest
+	38, // 47: spire.api.server.localauthority.v1.LocalAuthority.ActivateWAGAuthority:input_type -> spire.api.server.localauthority.v1.ActivateWAGAuthorityRequest
+	40, // 48: spire.api.server.localauthority.v1.LocalAuthority.TaintWAGAuthority:input_type -> spire.api.server.localauthority.v1.TaintWAGAuthorityRequest
+	42, // 49: spire.api.server.localauthority.v1.LocalAuthority.RevokeWAGAuthority:input_type -> spire.api.server.localauthority.v1.RevokeWAGAuthorityRequest
+	1,  // 50: spire.api.server.localauthority.v1.LocalAuthority.GetJWTAuthorityState:output_type -> spire.api.server.localauthority.v1.GetJWTAuthorityStateResponse
+	3,  // 51: spire.api.server.localauthority.v1.LocalAuthority.PrepareJWTAuthority:output_type -> spire.api.server.localauthority.v1.PrepareJWTAuthorityResponse
+	5,  // 52: spire.api.server.localauthority.v1.LocalAuthority.ActivateJWTAuthority:output_type -> spire.api.server.localauthority.v1.ActivateJWTAuthorityResponse
+	7,  // 53: spire.api.server.localauthority.v1.LocalAuthority.TaintJWTAuthority:output_type -> spire.api.server.localauthority.v1.TaintJWTAuthorityResponse
+	9,  // 54: spire.api.server.localauthority.v1.LocalAuthority.RevokeJWTAuthority:output_type -> spire.api.server.localauthority.v1.RevokeJWTAuthorityResponse
+	11, // 55: spire.api.server.localauthority.v1.LocalAuthority.GetX509AuthorityState:output_type -> spire.api.server.localauthority.v1.GetX509AuthorityStateResponse
+	13, // 56: spire.api.server.localauthority.v1.LocalAuthority.PrepareX509Authority:output_type -> spire.api.server.localauthority.v1.PrepareX509AuthorityResponse
+	15, // 57: spire.api.server.localauthority.v1.LocalAuthority.ActivateX509Authority:output_type -> spire.api.server.localauthority.v1.ActivateX509AuthorityResponse
+	17, // 58: spire.api.server.localauthority.v1.LocalAuthority.TaintX509Authority:output_type -> spire.api.server.localauthority.v1.TaintX509AuthorityResponse
+	19, // 59: spire.api.server.localauthority.v1.LocalAuthority.TaintX509UpstreamAuthority:output_type -> spire.api.server.localauthority.v1.TaintX509UpstreamAuthorityResponse
+	23, // 60: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509Authority:output_type -> spire.api.server.localauthority.v1.RevokeX509AuthorityResponse
+	21, // 61: spire.api.server.localauthority.v1.LocalAuthority.RevokeX509UpstreamAuthority:output_type -> spire.api.server.localauthority.v1.RevokeX509UpstreamAuthorityResponse
+	25, // 62: spire.api.server.localauthority.v1.LocalAuthority.GetWITAuthorityState:output_type -> spire.api.server.localauthority.v1.GetWITAuthorityStateResponse
+	27, // 63: spire.api.server.localauthority.v1.LocalAuthority.PrepareWITAuthority:output_type -> spire.api.server.localauthority.v1.PrepareWITAuthorityResponse
+	29, // 64: spire.api.server.localauthority.v1.LocalAuthority.ActivateWITAuthority:output_type -> spire.api.server.localauthority.v1.ActivateWITAuthorityResponse
+	31, // 65: spire.api.server.localauthority.v1.LocalAuthority.TaintWITAuthority:output_type -> spire.api.server.localauthority.v1.TaintWITAuthorityResponse
+	33, // 66: spire.api.server.localauthority.v1.LocalAuthority.RevokeWITAuthority:output_type -> spire.api.server.localauthority.v1.RevokeWITAuthorityResponse
+	35, // 67: spire.api.server.localauthority.v1.LocalAuthority.GetWAGAuthorityState:output_type -> spire.api.server.localauthority.v1.GetWAGAuthorityStateResponse
+	37, // 68: spire.api.server.localauthority.v1.LocalAuthority.PrepareWAGAuthority:output_type -> spire.api.server.localauthority.v1.PrepareWAGAuthorityResponse
+	39, // 69: spire.api.server.localauthority.v1.LocalAuthority.ActivateWAGAuthority:output_type -> spire.api.server.localauthority.v1.ActivateWAGAuthorityResponse
+	41, // 70: spire.api.server.localauthority.v1.LocalAuthority.TaintWAGAuthority:output_type -> spire.api.server.localauthority.v1.TaintWAGAuthorityResponse
+	43, // 71: spire.api.server.localauthority.v1.LocalAuthority.RevokeWAGAuthority:output_type -> spire.api.server.localauthority.v1.RevokeWAGAuthorityResponse
+	50, // [50:72] is the sub-list for method output_type
+	28, // [28:50] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_spire_api_server_localauthority_v1_localauthority_proto_init() }
@@ -1846,7 +2348,7 @@ func file_spire_api_server_localauthority_v1_localauthority_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_spire_api_server_localauthority_v1_localauthority_proto_rawDesc), len(file_spire_api_server_localauthority_v1_localauthority_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   35,
+			NumMessages:   45,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

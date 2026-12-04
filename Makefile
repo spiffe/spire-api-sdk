@@ -30,6 +30,7 @@ protos := \
 	proto/spire/api/types/status.proto \
 	proto/spire/api/types/x509svid.proto \
 	proto/spire/api/types/witsvid.proto \
+	proto/spire/api/types/wag.proto \
 
 
 apiprotos := \
@@ -44,6 +45,7 @@ apiprotos := \
 	proto/spire/api/server/logger/v1/logger.proto \
 	proto/spire/api/server/trustdomain/v1/trustdomain.proto \
 	proto/spire/api/server/svid/v1/svid.proto \
+	proto/spire/api/server/wag/v1/wag.proto \
 
 # Used to force some rules to run every time
 FORCE: ;

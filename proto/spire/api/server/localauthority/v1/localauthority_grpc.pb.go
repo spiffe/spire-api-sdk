@@ -36,6 +36,11 @@ const (
 	LocalAuthority_ActivateWITAuthority_FullMethodName        = "/spire.api.server.localauthority.v1.LocalAuthority/ActivateWITAuthority"
 	LocalAuthority_TaintWITAuthority_FullMethodName           = "/spire.api.server.localauthority.v1.LocalAuthority/TaintWITAuthority"
 	LocalAuthority_RevokeWITAuthority_FullMethodName          = "/spire.api.server.localauthority.v1.LocalAuthority/RevokeWITAuthority"
+	LocalAuthority_GetWAGAuthorityState_FullMethodName        = "/spire.api.server.localauthority.v1.LocalAuthority/GetWAGAuthorityState"
+	LocalAuthority_PrepareWAGAuthority_FullMethodName         = "/spire.api.server.localauthority.v1.LocalAuthority/PrepareWAGAuthority"
+	LocalAuthority_ActivateWAGAuthority_FullMethodName        = "/spire.api.server.localauthority.v1.LocalAuthority/ActivateWAGAuthority"
+	LocalAuthority_TaintWAGAuthority_FullMethodName           = "/spire.api.server.localauthority.v1.LocalAuthority/TaintWAGAuthority"
+	LocalAuthority_RevokeWAGAuthority_FullMethodName          = "/spire.api.server.localauthority.v1.LocalAuthority/RevokeWAGAuthority"
 )
 
 // LocalAuthorityClient is the client API for LocalAuthority service.
@@ -169,6 +174,38 @@ type LocalAuthorityClient interface {
 	// has been prepared but not activated yet), a FailedPrecondition
 	// error will be returned.
 	RevokeWITAuthority(ctx context.Context, in *RevokeWITAuthorityRequest, opts ...grpc.CallOption) (*RevokeWITAuthorityResponse, error)
+	// GetWAGAuthorityState returns the state of all locally configured
+	// WAG (Workload Authorization Grant) authorities.
+	GetWAGAuthorityState(ctx context.Context, in *GetWAGAuthorityStateRequest, opts ...grpc.CallOption) (*GetWAGAuthorityStateResponse, error)
+	// PrepareWAGAuthority prepares a new WAG authority for use by
+	// generating a new key and injecting it into the bundle. This action
+	// will propagate the new public key to all servers in the cluster.
+	PrepareWAGAuthority(ctx context.Context, in *PrepareWAGAuthorityRequest, opts ...grpc.CallOption) (*PrepareWAGAuthorityResponse, error)
+	// ActivateWAGAuthority activates a prepared WAG authority for use,
+	// which will cause it to be used for all WAG signing operations
+	// serviced by this server going forward. If a new WAG authority has
+	// not already been prepared, a FailedPrecondition error will be returned.
+	ActivateWAGAuthority(ctx context.Context, in *ActivateWAGAuthorityRequest, opts ...grpc.CallOption) (*ActivateWAGAuthorityResponse, error)
+	// TaintWAGAuthority marks the previously active WAG authority as
+	// being tainted. The result of this action will be observed
+	// cluster-wide.
+	// The WAG authority to taint is identified using the authority ID of
+	// the old WAG authority.
+	//
+	// If a previously active WAG authority does not exist (e.g. if one
+	// has been prepared but not activated yet), a FailedPrecondition
+	// error will be returned.
+	TaintWAGAuthority(ctx context.Context, in *TaintWAGAuthorityRequest, opts ...grpc.CallOption) (*TaintWAGAuthorityResponse, error)
+	// RevokeWAGAuthority revokes the previously active WAG authority by
+	// removing it from the bundle and propagating this update throughout
+	// the cluster.
+	// The WAG authority to revoke is identified using the authority ID of
+	// the old WAG authority.
+	//
+	// If a previously active WAG authority does not exist (e.g. if one
+	// has been prepared but not activated yet), a FailedPrecondition
+	// error will be returned.
+	RevokeWAGAuthority(ctx context.Context, in *RevokeWAGAuthorityRequest, opts ...grpc.CallOption) (*RevokeWAGAuthorityResponse, error)
 }
 
 type localAuthorityClient struct {
@@ -349,6 +386,56 @@ func (c *localAuthorityClient) RevokeWITAuthority(ctx context.Context, in *Revok
 	return out, nil
 }
 
+func (c *localAuthorityClient) GetWAGAuthorityState(ctx context.Context, in *GetWAGAuthorityStateRequest, opts ...grpc.CallOption) (*GetWAGAuthorityStateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetWAGAuthorityStateResponse)
+	err := c.cc.Invoke(ctx, LocalAuthority_GetWAGAuthorityState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *localAuthorityClient) PrepareWAGAuthority(ctx context.Context, in *PrepareWAGAuthorityRequest, opts ...grpc.CallOption) (*PrepareWAGAuthorityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrepareWAGAuthorityResponse)
+	err := c.cc.Invoke(ctx, LocalAuthority_PrepareWAGAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *localAuthorityClient) ActivateWAGAuthority(ctx context.Context, in *ActivateWAGAuthorityRequest, opts ...grpc.CallOption) (*ActivateWAGAuthorityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivateWAGAuthorityResponse)
+	err := c.cc.Invoke(ctx, LocalAuthority_ActivateWAGAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *localAuthorityClient) TaintWAGAuthority(ctx context.Context, in *TaintWAGAuthorityRequest, opts ...grpc.CallOption) (*TaintWAGAuthorityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaintWAGAuthorityResponse)
+	err := c.cc.Invoke(ctx, LocalAuthority_TaintWAGAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *localAuthorityClient) RevokeWAGAuthority(ctx context.Context, in *RevokeWAGAuthorityRequest, opts ...grpc.CallOption) (*RevokeWAGAuthorityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RevokeWAGAuthorityResponse)
+	err := c.cc.Invoke(ctx, LocalAuthority_RevokeWAGAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // LocalAuthorityServer is the server API for LocalAuthority service.
 // All implementations must embed UnimplementedLocalAuthorityServer
 // for forward compatibility.
@@ -480,6 +567,38 @@ type LocalAuthorityServer interface {
 	// has been prepared but not activated yet), a FailedPrecondition
 	// error will be returned.
 	RevokeWITAuthority(context.Context, *RevokeWITAuthorityRequest) (*RevokeWITAuthorityResponse, error)
+	// GetWAGAuthorityState returns the state of all locally configured
+	// WAG (Workload Authorization Grant) authorities.
+	GetWAGAuthorityState(context.Context, *GetWAGAuthorityStateRequest) (*GetWAGAuthorityStateResponse, error)
+	// PrepareWAGAuthority prepares a new WAG authority for use by
+	// generating a new key and injecting it into the bundle. This action
+	// will propagate the new public key to all servers in the cluster.
+	PrepareWAGAuthority(context.Context, *PrepareWAGAuthorityRequest) (*PrepareWAGAuthorityResponse, error)
+	// ActivateWAGAuthority activates a prepared WAG authority for use,
+	// which will cause it to be used for all WAG signing operations
+	// serviced by this server going forward. If a new WAG authority has
+	// not already been prepared, a FailedPrecondition error will be returned.
+	ActivateWAGAuthority(context.Context, *ActivateWAGAuthorityRequest) (*ActivateWAGAuthorityResponse, error)
+	// TaintWAGAuthority marks the previously active WAG authority as
+	// being tainted. The result of this action will be observed
+	// cluster-wide.
+	// The WAG authority to taint is identified using the authority ID of
+	// the old WAG authority.
+	//
+	// If a previously active WAG authority does not exist (e.g. if one
+	// has been prepared but not activated yet), a FailedPrecondition
+	// error will be returned.
+	TaintWAGAuthority(context.Context, *TaintWAGAuthorityRequest) (*TaintWAGAuthorityResponse, error)
+	// RevokeWAGAuthority revokes the previously active WAG authority by
+	// removing it from the bundle and propagating this update throughout
+	// the cluster.
+	// The WAG authority to revoke is identified using the authority ID of
+	// the old WAG authority.
+	//
+	// If a previously active WAG authority does not exist (e.g. if one
+	// has been prepared but not activated yet), a FailedPrecondition
+	// error will be returned.
+	RevokeWAGAuthority(context.Context, *RevokeWAGAuthorityRequest) (*RevokeWAGAuthorityResponse, error)
 	mustEmbedUnimplementedLocalAuthorityServer()
 }
 
@@ -540,6 +659,21 @@ func (UnimplementedLocalAuthorityServer) TaintWITAuthority(context.Context, *Tai
 }
 func (UnimplementedLocalAuthorityServer) RevokeWITAuthority(context.Context, *RevokeWITAuthorityRequest) (*RevokeWITAuthorityResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RevokeWITAuthority not implemented")
+}
+func (UnimplementedLocalAuthorityServer) GetWAGAuthorityState(context.Context, *GetWAGAuthorityStateRequest) (*GetWAGAuthorityStateResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetWAGAuthorityState not implemented")
+}
+func (UnimplementedLocalAuthorityServer) PrepareWAGAuthority(context.Context, *PrepareWAGAuthorityRequest) (*PrepareWAGAuthorityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PrepareWAGAuthority not implemented")
+}
+func (UnimplementedLocalAuthorityServer) ActivateWAGAuthority(context.Context, *ActivateWAGAuthorityRequest) (*ActivateWAGAuthorityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ActivateWAGAuthority not implemented")
+}
+func (UnimplementedLocalAuthorityServer) TaintWAGAuthority(context.Context, *TaintWAGAuthorityRequest) (*TaintWAGAuthorityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method TaintWAGAuthority not implemented")
+}
+func (UnimplementedLocalAuthorityServer) RevokeWAGAuthority(context.Context, *RevokeWAGAuthorityRequest) (*RevokeWAGAuthorityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RevokeWAGAuthority not implemented")
 }
 func (UnimplementedLocalAuthorityServer) mustEmbedUnimplementedLocalAuthorityServer() {}
 func (UnimplementedLocalAuthorityServer) testEmbeddedByValue()                        {}
@@ -868,6 +1002,96 @@ func _LocalAuthority_RevokeWITAuthority_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LocalAuthority_GetWAGAuthorityState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetWAGAuthorityStateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LocalAuthorityServer).GetWAGAuthorityState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LocalAuthority_GetWAGAuthorityState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LocalAuthorityServer).GetWAGAuthorityState(ctx, req.(*GetWAGAuthorityStateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LocalAuthority_PrepareWAGAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrepareWAGAuthorityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LocalAuthorityServer).PrepareWAGAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LocalAuthority_PrepareWAGAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LocalAuthorityServer).PrepareWAGAuthority(ctx, req.(*PrepareWAGAuthorityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LocalAuthority_ActivateWAGAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateWAGAuthorityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LocalAuthorityServer).ActivateWAGAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LocalAuthority_ActivateWAGAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LocalAuthorityServer).ActivateWAGAuthority(ctx, req.(*ActivateWAGAuthorityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LocalAuthority_TaintWAGAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaintWAGAuthorityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LocalAuthorityServer).TaintWAGAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LocalAuthority_TaintWAGAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LocalAuthorityServer).TaintWAGAuthority(ctx, req.(*TaintWAGAuthorityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LocalAuthority_RevokeWAGAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevokeWAGAuthorityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LocalAuthorityServer).RevokeWAGAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LocalAuthority_RevokeWAGAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LocalAuthorityServer).RevokeWAGAuthority(ctx, req.(*RevokeWAGAuthorityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // LocalAuthority_ServiceDesc is the grpc.ServiceDesc for LocalAuthority service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -942,6 +1166,26 @@ var LocalAuthority_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RevokeWITAuthority",
 			Handler:    _LocalAuthority_RevokeWITAuthority_Handler,
+		},
+		{
+			MethodName: "GetWAGAuthorityState",
+			Handler:    _LocalAuthority_GetWAGAuthorityState_Handler,
+		},
+		{
+			MethodName: "PrepareWAGAuthority",
+			Handler:    _LocalAuthority_PrepareWAGAuthority_Handler,
+		},
+		{
+			MethodName: "ActivateWAGAuthority",
+			Handler:    _LocalAuthority_ActivateWAGAuthority_Handler,
+		},
+		{
+			MethodName: "TaintWAGAuthority",
+			Handler:    _LocalAuthority_TaintWAGAuthority_Handler,
+		},
+		{
+			MethodName: "RevokeWAGAuthority",
+			Handler:    _LocalAuthority_RevokeWAGAuthority_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
