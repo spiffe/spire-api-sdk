@@ -5,7 +5,6 @@ option go_package = "github.com/spiffe/spire-api-sdk/proto/spire/api/server/svid
 import "spire/api/types/jwtsvid.proto";
 import "spire/api/types/spiffeid.proto";
 import "spire/api/types/status.proto";
-import "spire/api/types/wag.proto";
 import "spire/api/types/x509svid.proto";
 import "spire/api/types/witsvid.proto";
 
@@ -28,12 +27,6 @@ service SVID {
     // The caller must be local or present an admin X509-SVID.
     rpc MintWITSVID(MintWITSVIDRequest) returns (MintWITSVIDResponse);
 
-    // Mints a one-off WAG (Workload Authorization Grant) outside of the
-    // normal node/workload registration process.
-    //
-    // The caller must be local or present an admin X509-SVID.
-    rpc MintWAG(MintWAGRequest) returns (MintWAGResponse);
-
     // Creates one or more X509-SVIDs from registration entries.
     //
     // The caller must present an active agent X509-SVID that is authorized
@@ -51,12 +44,6 @@ service SVID {
     // The caller must present an active agent X509-SVID that is authorized
     // to mint the requested entries. See the Entry GetAuthorizedEntries/SyncA RPC.
     rpc BatchNewWITSVID(BatchNewWITSVIDRequest) returns (BatchNewWITSVIDResponse);
-
-    // Creates a WAG (Workload Authorization Grant) from a registration entry.
-    //
-    // The caller must present an active agent X509-SVID that is authorized
-    // to mint the requested entry. See the Entry GetAuthorizedEntries RPC.
-    rpc NewWAG(NewWAGRequest) returns (NewWAGResponse);
 
     // Creates an X509 CA certificate appropriate for use by a downstream
     // entity to mint X509-SVIDs.
@@ -104,37 +91,6 @@ message MintWITSVIDRequest {
 message MintWITSVIDResponse {
     // The newly issued WIT-SVID.
     spire.api.types.WITSVID svid = 1;
-}
-
-message MintWAGRequest {
-    // Required. SPIFFE ID of the subject of the WAG.
-    spire.api.types.SPIFFEID id = 1;
-
-    // Required. The audience claim to include in the WAG. This is the issuer
-    // identifier of the authorization server the WAG is presented to. A WAG
-    // has exactly one audience.
-    string audience = 2;
-
-    // Optional. Scope values to include in the WAG. Each value must be a
-    // valid scope token as defined in RFC 6749 section 3.3. They are joined
-    // with spaces in the scope claim. The server may grant a subset of the
-    // requested scope; the granted scope is returned in the WAG.
-    repeated string scope = 3;
-
-    // Desired TTL of the WAG, in seconds. The server default will be used
-    // if unset. The TTL is advisory only. The actual lifetime of the WAG
-    // may be lower depending on the remaining lifetime of the active WAG
-    // authority.
-    int32 ttl = 4;
-
-    // Optional. Human-readable display name of the subject to include in
-    // the nickname claim. Should be at most 64 characters.
-    string nickname = 5;
-}
-
-message MintWAGResponse {
-    // The newly issued WAG.
-    spire.api.types.WAG wag = 1;
 }
 
 message MintJWTSVIDRequest {
@@ -208,27 +164,6 @@ message BatchNewWITSVIDResponse {
 message NewJWTSVIDResponse {
     // The newly issued JWT-SVID
     spire.api.types.JWTSVID svid = 1;
-}
-
-message NewWAGRequest {
-    // Required. The entry ID of the identity being requested.
-    string entry_id = 1;
-
-    // Required. The audience claim to include in the WAG. This is the issuer
-    // identifier of the authorization server the WAG is presented to. A WAG
-    // has exactly one audience.
-    string audience = 2;
-
-    // Optional. Scope values to include in the WAG. Each value must be a
-    // valid scope token as defined in RFC 6749 section 3.3. They are joined
-    // with spaces in the scope claim. The server may grant a subset of the
-    // requested scope; the granted scope is returned in the WAG.
-    repeated string scope = 3;
-}
-
-message NewWAGResponse {
-    // The newly issued WAG.
-    spire.api.types.WAG wag = 1;
 }
 
 message NewDownstreamX509CARequest {

@@ -22,11 +22,9 @@ const (
 	SVID_MintX509SVID_FullMethodName        = "/spire.api.server.svid.v1.SVID/MintX509SVID"
 	SVID_MintJWTSVID_FullMethodName         = "/spire.api.server.svid.v1.SVID/MintJWTSVID"
 	SVID_MintWITSVID_FullMethodName         = "/spire.api.server.svid.v1.SVID/MintWITSVID"
-	SVID_MintWAG_FullMethodName             = "/spire.api.server.svid.v1.SVID/MintWAG"
 	SVID_BatchNewX509SVID_FullMethodName    = "/spire.api.server.svid.v1.SVID/BatchNewX509SVID"
 	SVID_NewJWTSVID_FullMethodName          = "/spire.api.server.svid.v1.SVID/NewJWTSVID"
 	SVID_BatchNewWITSVID_FullMethodName     = "/spire.api.server.svid.v1.SVID/BatchNewWITSVID"
-	SVID_NewWAG_FullMethodName              = "/spire.api.server.svid.v1.SVID/NewWAG"
 	SVID_NewDownstreamX509CA_FullMethodName = "/spire.api.server.svid.v1.SVID/NewDownstreamX509CA"
 )
 
@@ -49,11 +47,6 @@ type SVIDClient interface {
 	//
 	// The caller must be local or present an admin X509-SVID.
 	MintWITSVID(ctx context.Context, in *MintWITSVIDRequest, opts ...grpc.CallOption) (*MintWITSVIDResponse, error)
-	// Mints a one-off WAG (Workload Authorization Grant) outside of the
-	// normal node/workload registration process.
-	//
-	// The caller must be local or present an admin X509-SVID.
-	MintWAG(ctx context.Context, in *MintWAGRequest, opts ...grpc.CallOption) (*MintWAGResponse, error)
 	// Creates one or more X509-SVIDs from registration entries.
 	//
 	// The caller must present an active agent X509-SVID that is authorized
@@ -69,11 +62,6 @@ type SVIDClient interface {
 	// The caller must present an active agent X509-SVID that is authorized
 	// to mint the requested entries. See the Entry GetAuthorizedEntries/SyncA RPC.
 	BatchNewWITSVID(ctx context.Context, in *BatchNewWITSVIDRequest, opts ...grpc.CallOption) (*BatchNewWITSVIDResponse, error)
-	// Creates a WAG (Workload Authorization Grant) from a registration entry.
-	//
-	// The caller must present an active agent X509-SVID that is authorized
-	// to mint the requested entry. See the Entry GetAuthorizedEntries RPC.
-	NewWAG(ctx context.Context, in *NewWAGRequest, opts ...grpc.CallOption) (*NewWAGResponse, error)
 	// Creates an X509 CA certificate appropriate for use by a downstream
 	// entity to mint X509-SVIDs.
 	//
@@ -119,16 +107,6 @@ func (c *sVIDClient) MintWITSVID(ctx context.Context, in *MintWITSVIDRequest, op
 	return out, nil
 }
 
-func (c *sVIDClient) MintWAG(ctx context.Context, in *MintWAGRequest, opts ...grpc.CallOption) (*MintWAGResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MintWAGResponse)
-	err := c.cc.Invoke(ctx, SVID_MintWAG_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sVIDClient) BatchNewX509SVID(ctx context.Context, in *BatchNewX509SVIDRequest, opts ...grpc.CallOption) (*BatchNewX509SVIDResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BatchNewX509SVIDResponse)
@@ -153,16 +131,6 @@ func (c *sVIDClient) BatchNewWITSVID(ctx context.Context, in *BatchNewWITSVIDReq
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BatchNewWITSVIDResponse)
 	err := c.cc.Invoke(ctx, SVID_BatchNewWITSVID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sVIDClient) NewWAG(ctx context.Context, in *NewWAGRequest, opts ...grpc.CallOption) (*NewWAGResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(NewWAGResponse)
-	err := c.cc.Invoke(ctx, SVID_NewWAG_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -198,11 +166,6 @@ type SVIDServer interface {
 	//
 	// The caller must be local or present an admin X509-SVID.
 	MintWITSVID(context.Context, *MintWITSVIDRequest) (*MintWITSVIDResponse, error)
-	// Mints a one-off WAG (Workload Authorization Grant) outside of the
-	// normal node/workload registration process.
-	//
-	// The caller must be local or present an admin X509-SVID.
-	MintWAG(context.Context, *MintWAGRequest) (*MintWAGResponse, error)
 	// Creates one or more X509-SVIDs from registration entries.
 	//
 	// The caller must present an active agent X509-SVID that is authorized
@@ -218,11 +181,6 @@ type SVIDServer interface {
 	// The caller must present an active agent X509-SVID that is authorized
 	// to mint the requested entries. See the Entry GetAuthorizedEntries/SyncA RPC.
 	BatchNewWITSVID(context.Context, *BatchNewWITSVIDRequest) (*BatchNewWITSVIDResponse, error)
-	// Creates a WAG (Workload Authorization Grant) from a registration entry.
-	//
-	// The caller must present an active agent X509-SVID that is authorized
-	// to mint the requested entry. See the Entry GetAuthorizedEntries RPC.
-	NewWAG(context.Context, *NewWAGRequest) (*NewWAGResponse, error)
 	// Creates an X509 CA certificate appropriate for use by a downstream
 	// entity to mint X509-SVIDs.
 	//
@@ -247,9 +205,6 @@ func (UnimplementedSVIDServer) MintJWTSVID(context.Context, *MintJWTSVIDRequest)
 func (UnimplementedSVIDServer) MintWITSVID(context.Context, *MintWITSVIDRequest) (*MintWITSVIDResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method MintWITSVID not implemented")
 }
-func (UnimplementedSVIDServer) MintWAG(context.Context, *MintWAGRequest) (*MintWAGResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method MintWAG not implemented")
-}
 func (UnimplementedSVIDServer) BatchNewX509SVID(context.Context, *BatchNewX509SVIDRequest) (*BatchNewX509SVIDResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BatchNewX509SVID not implemented")
 }
@@ -258,9 +213,6 @@ func (UnimplementedSVIDServer) NewJWTSVID(context.Context, *NewJWTSVIDRequest) (
 }
 func (UnimplementedSVIDServer) BatchNewWITSVID(context.Context, *BatchNewWITSVIDRequest) (*BatchNewWITSVIDResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BatchNewWITSVID not implemented")
-}
-func (UnimplementedSVIDServer) NewWAG(context.Context, *NewWAGRequest) (*NewWAGResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method NewWAG not implemented")
 }
 func (UnimplementedSVIDServer) NewDownstreamX509CA(context.Context, *NewDownstreamX509CARequest) (*NewDownstreamX509CAResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method NewDownstreamX509CA not implemented")
@@ -340,24 +292,6 @@ func _SVID_MintWITSVID_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SVID_MintWAG_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MintWAGRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SVIDServer).MintWAG(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SVID_MintWAG_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SVIDServer).MintWAG(ctx, req.(*MintWAGRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SVID_BatchNewX509SVID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(BatchNewX509SVIDRequest)
 	if err := dec(in); err != nil {
@@ -412,24 +346,6 @@ func _SVID_BatchNewWITSVID_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SVID_NewWAG_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(NewWAGRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SVIDServer).NewWAG(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SVID_NewWAG_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SVIDServer).NewWAG(ctx, req.(*NewWAGRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SVID_NewDownstreamX509CA_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(NewDownstreamX509CARequest)
 	if err := dec(in); err != nil {
@@ -468,10 +384,6 @@ var SVID_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SVID_MintWITSVID_Handler,
 		},
 		{
-			MethodName: "MintWAG",
-			Handler:    _SVID_MintWAG_Handler,
-		},
-		{
 			MethodName: "BatchNewX509SVID",
 			Handler:    _SVID_BatchNewX509SVID_Handler,
 		},
@@ -482,10 +394,6 @@ var SVID_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchNewWITSVID",
 			Handler:    _SVID_BatchNewWITSVID_Handler,
-		},
-		{
-			MethodName: "NewWAG",
-			Handler:    _SVID_NewWAG_Handler,
 		},
 		{
 			MethodName: "NewDownstreamX509CA",
