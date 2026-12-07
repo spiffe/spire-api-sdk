@@ -44,6 +44,16 @@ service Bundle {
     // The caller must present a downstream X509-SVID.
     rpc PublishWITAuthority(PublishWITAuthorityRequest) returns (PublishWITAuthorityResponse);
 
+    // Publishes a downstream WAG authority to the SPIRE server. If the server
+    // is itself a downstream server (i.e. configured with an UpstreamAuthority
+    // plugin), the WAG authority is published further upstream using the
+    // UpstreamAuthority plugin. If the server is not a downstream server, or
+    // if the UpstreamAuthority does not support publishing WAG authorities,
+    // the server appends the WAG authority to its own bundle.
+    //
+    // The caller must present a downstream X509-SVID.
+    rpc PublishWAGAuthority(PublishWAGAuthorityRequest) returns (PublishWAGAuthorityResponse);
+
     // Lists federated bundles.
     //
     // The caller must be local or present an admin X509-SVID.
@@ -100,6 +110,9 @@ message AppendBundleRequest {
 
     // WIT authorities to append.
     repeated spire.api.types.WITKey wit_authorities = 4;
+
+    // WAG authorities to append.
+    repeated spire.api.types.WAGKey wag_authorities = 5;
 }
 
 message PublishJWTAuthorityRequest {
@@ -120,6 +133,16 @@ message PublishWITAuthorityRequest {
 message PublishWITAuthorityResponse {
     // The WIT authorities for the trust domain.
     repeated spire.api.types.WITKey wit_authorities = 1;
+}
+
+message PublishWAGAuthorityRequest {
+    // Required. The WAG authority to publish.
+    spire.api.types.WAGKey wag_authority = 1;
+}
+
+message PublishWAGAuthorityResponse {
+    // The WAG authorities for the trust domain.
+    repeated spire.api.types.WAGKey wag_authorities = 1;
 }
 
 

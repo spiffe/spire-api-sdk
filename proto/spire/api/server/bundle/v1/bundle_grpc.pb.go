@@ -25,6 +25,7 @@ const (
 	Bundle_AppendBundle_FullMethodName               = "/spire.api.server.bundle.v1.Bundle/AppendBundle"
 	Bundle_PublishJWTAuthority_FullMethodName        = "/spire.api.server.bundle.v1.Bundle/PublishJWTAuthority"
 	Bundle_PublishWITAuthority_FullMethodName        = "/spire.api.server.bundle.v1.Bundle/PublishWITAuthority"
+	Bundle_PublishWAGAuthority_FullMethodName        = "/spire.api.server.bundle.v1.Bundle/PublishWAGAuthority"
 	Bundle_ListFederatedBundles_FullMethodName       = "/spire.api.server.bundle.v1.Bundle/ListFederatedBundles"
 	Bundle_GetFederatedBundle_FullMethodName         = "/spire.api.server.bundle.v1.Bundle/GetFederatedBundle"
 	Bundle_BatchCreateFederatedBundle_FullMethodName = "/spire.api.server.bundle.v1.Bundle/BatchCreateFederatedBundle"
@@ -70,6 +71,15 @@ type BundleClient interface {
 	//
 	// The caller must present a downstream X509-SVID.
 	PublishWITAuthority(ctx context.Context, in *PublishWITAuthorityRequest, opts ...grpc.CallOption) (*PublishWITAuthorityResponse, error)
+	// Publishes a downstream WAG authority to the SPIRE server. If the server
+	// is itself a downstream server (i.e. configured with an UpstreamAuthority
+	// plugin), the WAG authority is published further upstream using the
+	// UpstreamAuthority plugin. If the server is not a downstream server, or
+	// if the UpstreamAuthority does not support publishing WAG authorities,
+	// the server appends the WAG authority to its own bundle.
+	//
+	// The caller must present a downstream X509-SVID.
+	PublishWAGAuthority(ctx context.Context, in *PublishWAGAuthorityRequest, opts ...grpc.CallOption) (*PublishWAGAuthorityResponse, error)
 	// Lists federated bundles.
 	//
 	// The caller must be local or present an admin X509-SVID.
@@ -148,6 +158,16 @@ func (c *bundleClient) PublishWITAuthority(ctx context.Context, in *PublishWITAu
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PublishWITAuthorityResponse)
 	err := c.cc.Invoke(ctx, Bundle_PublishWITAuthority_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *bundleClient) PublishWAGAuthority(ctx context.Context, in *PublishWAGAuthorityRequest, opts ...grpc.CallOption) (*PublishWAGAuthorityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishWAGAuthorityResponse)
+	err := c.cc.Invoke(ctx, Bundle_PublishWAGAuthority_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -251,6 +271,15 @@ type BundleServer interface {
 	//
 	// The caller must present a downstream X509-SVID.
 	PublishWITAuthority(context.Context, *PublishWITAuthorityRequest) (*PublishWITAuthorityResponse, error)
+	// Publishes a downstream WAG authority to the SPIRE server. If the server
+	// is itself a downstream server (i.e. configured with an UpstreamAuthority
+	// plugin), the WAG authority is published further upstream using the
+	// UpstreamAuthority plugin. If the server is not a downstream server, or
+	// if the UpstreamAuthority does not support publishing WAG authorities,
+	// the server appends the WAG authority to its own bundle.
+	//
+	// The caller must present a downstream X509-SVID.
+	PublishWAGAuthority(context.Context, *PublishWAGAuthorityRequest) (*PublishWAGAuthorityResponse, error)
 	// Lists federated bundles.
 	//
 	// The caller must be local or present an admin X509-SVID.
@@ -299,6 +328,9 @@ func (UnimplementedBundleServer) PublishJWTAuthority(context.Context, *PublishJW
 }
 func (UnimplementedBundleServer) PublishWITAuthority(context.Context, *PublishWITAuthorityRequest) (*PublishWITAuthorityResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PublishWITAuthority not implemented")
+}
+func (UnimplementedBundleServer) PublishWAGAuthority(context.Context, *PublishWAGAuthorityRequest) (*PublishWAGAuthorityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PublishWAGAuthority not implemented")
 }
 func (UnimplementedBundleServer) ListFederatedBundles(context.Context, *ListFederatedBundlesRequest) (*ListFederatedBundlesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListFederatedBundles not implemented")
@@ -425,6 +457,24 @@ func _Bundle_PublishWITAuthority_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BundleServer).PublishWITAuthority(ctx, req.(*PublishWITAuthorityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Bundle_PublishWAGAuthority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishWAGAuthorityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BundleServer).PublishWAGAuthority(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Bundle_PublishWAGAuthority_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BundleServer).PublishWAGAuthority(ctx, req.(*PublishWAGAuthorityRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -563,6 +613,10 @@ var Bundle_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PublishWITAuthority",
 			Handler:    _Bundle_PublishWITAuthority_Handler,
+		},
+		{
+			MethodName: "PublishWAGAuthority",
+			Handler:    _Bundle_PublishWAGAuthority_Handler,
 		},
 		{
 			MethodName: "ListFederatedBundles",
