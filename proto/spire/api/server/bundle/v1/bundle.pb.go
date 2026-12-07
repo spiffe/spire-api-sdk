@@ -73,7 +73,7 @@ func (x BatchDeleteFederatedBundleRequest_Mode) Number() protoreflect.EnumNumber
 
 // Deprecated: Use BatchDeleteFederatedBundleRequest_Mode.Descriptor instead.
 func (BatchDeleteFederatedBundleRequest_Mode) EnumDescriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{17, 0}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{19, 0}
 }
 
 type CountBundlesRequest struct {
@@ -212,6 +212,8 @@ type AppendBundleRequest struct {
 	OutputMask *types.BundleMask `protobuf:"bytes,3,opt,name=output_mask,json=outputMask,proto3" json:"output_mask,omitempty"`
 	// WIT authorities to append.
 	WitAuthorities []*types.WITKey `protobuf:"bytes,4,rep,name=wit_authorities,json=witAuthorities,proto3" json:"wit_authorities,omitempty"`
+	// WAG authorities to append.
+	WagAuthorities []*types.WAGKey `protobuf:"bytes,5,rep,name=wag_authorities,json=wagAuthorities,proto3" json:"wag_authorities,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -270,6 +272,13 @@ func (x *AppendBundleRequest) GetOutputMask() *types.BundleMask {
 func (x *AppendBundleRequest) GetWitAuthorities() []*types.WITKey {
 	if x != nil {
 		return x.WitAuthorities
+	}
+	return nil
+}
+
+func (x *AppendBundleRequest) GetWagAuthorities() []*types.WAGKey {
+	if x != nil {
+		return x.WagAuthorities
 	}
 	return nil
 }
@@ -454,6 +463,96 @@ func (x *PublishWITAuthorityResponse) GetWitAuthorities() []*types.WITKey {
 	return nil
 }
 
+type PublishWAGAuthorityRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The WAG authority to publish.
+	WagAuthority  *types.WAGKey `protobuf:"bytes,1,opt,name=wag_authority,json=wagAuthority,proto3" json:"wag_authority,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublishWAGAuthorityRequest) Reset() {
+	*x = PublishWAGAuthorityRequest{}
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishWAGAuthorityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishWAGAuthorityRequest) ProtoMessage() {}
+
+func (x *PublishWAGAuthorityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishWAGAuthorityRequest.ProtoReflect.Descriptor instead.
+func (*PublishWAGAuthorityRequest) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *PublishWAGAuthorityRequest) GetWagAuthority() *types.WAGKey {
+	if x != nil {
+		return x.WagAuthority
+	}
+	return nil
+}
+
+type PublishWAGAuthorityResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The WAG authorities for the trust domain.
+	WagAuthorities []*types.WAGKey `protobuf:"bytes,1,rep,name=wag_authorities,json=wagAuthorities,proto3" json:"wag_authorities,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PublishWAGAuthorityResponse) Reset() {
+	*x = PublishWAGAuthorityResponse{}
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishWAGAuthorityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishWAGAuthorityResponse) ProtoMessage() {}
+
+func (x *PublishWAGAuthorityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishWAGAuthorityResponse.ProtoReflect.Descriptor instead.
+func (*PublishWAGAuthorityResponse) Descriptor() ([]byte, []int) {
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *PublishWAGAuthorityResponse) GetWagAuthorities() []*types.WAGKey {
+	if x != nil {
+		return x.WagAuthorities
+	}
+	return nil
+}
+
 type ListFederatedBundlesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// An output mask indicating which bundle fields are set in the response.
@@ -469,7 +568,7 @@ type ListFederatedBundlesRequest struct {
 
 func (x *ListFederatedBundlesRequest) Reset() {
 	*x = ListFederatedBundlesRequest{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[8]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -481,7 +580,7 @@ func (x *ListFederatedBundlesRequest) String() string {
 func (*ListFederatedBundlesRequest) ProtoMessage() {}
 
 func (x *ListFederatedBundlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[8]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -494,7 +593,7 @@ func (x *ListFederatedBundlesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFederatedBundlesRequest.ProtoReflect.Descriptor instead.
 func (*ListFederatedBundlesRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{8}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListFederatedBundlesRequest) GetOutputMask() *types.BundleMask {
@@ -532,7 +631,7 @@ type ListFederatedBundlesResponse struct {
 
 func (x *ListFederatedBundlesResponse) Reset() {
 	*x = ListFederatedBundlesResponse{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[9]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -544,7 +643,7 @@ func (x *ListFederatedBundlesResponse) String() string {
 func (*ListFederatedBundlesResponse) ProtoMessage() {}
 
 func (x *ListFederatedBundlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[9]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -557,7 +656,7 @@ func (x *ListFederatedBundlesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFederatedBundlesResponse.ProtoReflect.Descriptor instead.
 func (*ListFederatedBundlesResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{9}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListFederatedBundlesResponse) GetBundles() []*types.Bundle {
@@ -586,7 +685,7 @@ type GetFederatedBundleRequest struct {
 
 func (x *GetFederatedBundleRequest) Reset() {
 	*x = GetFederatedBundleRequest{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[10]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -598,7 +697,7 @@ func (x *GetFederatedBundleRequest) String() string {
 func (*GetFederatedBundleRequest) ProtoMessage() {}
 
 func (x *GetFederatedBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[10]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -611,7 +710,7 @@ func (x *GetFederatedBundleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFederatedBundleRequest.ProtoReflect.Descriptor instead.
 func (*GetFederatedBundleRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{10}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetFederatedBundleRequest) GetTrustDomain() string {
@@ -640,7 +739,7 @@ type BatchCreateFederatedBundleRequest struct {
 
 func (x *BatchCreateFederatedBundleRequest) Reset() {
 	*x = BatchCreateFederatedBundleRequest{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[11]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -652,7 +751,7 @@ func (x *BatchCreateFederatedBundleRequest) String() string {
 func (*BatchCreateFederatedBundleRequest) ProtoMessage() {}
 
 func (x *BatchCreateFederatedBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[11]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -665,7 +764,7 @@ func (x *BatchCreateFederatedBundleRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchCreateFederatedBundleRequest.ProtoReflect.Descriptor instead.
 func (*BatchCreateFederatedBundleRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{11}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *BatchCreateFederatedBundleRequest) GetBundle() []*types.Bundle {
@@ -692,7 +791,7 @@ type BatchCreateFederatedBundleResponse struct {
 
 func (x *BatchCreateFederatedBundleResponse) Reset() {
 	*x = BatchCreateFederatedBundleResponse{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[12]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -704,7 +803,7 @@ func (x *BatchCreateFederatedBundleResponse) String() string {
 func (*BatchCreateFederatedBundleResponse) ProtoMessage() {}
 
 func (x *BatchCreateFederatedBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[12]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -717,7 +816,7 @@ func (x *BatchCreateFederatedBundleResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use BatchCreateFederatedBundleResponse.ProtoReflect.Descriptor instead.
 func (*BatchCreateFederatedBundleResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{12}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *BatchCreateFederatedBundleResponse) GetResults() []*BatchCreateFederatedBundleResponse_Result {
@@ -741,7 +840,7 @@ type BatchUpdateFederatedBundleRequest struct {
 
 func (x *BatchUpdateFederatedBundleRequest) Reset() {
 	*x = BatchUpdateFederatedBundleRequest{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[13]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -753,7 +852,7 @@ func (x *BatchUpdateFederatedBundleRequest) String() string {
 func (*BatchUpdateFederatedBundleRequest) ProtoMessage() {}
 
 func (x *BatchUpdateFederatedBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[13]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -766,7 +865,7 @@ func (x *BatchUpdateFederatedBundleRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchUpdateFederatedBundleRequest.ProtoReflect.Descriptor instead.
 func (*BatchUpdateFederatedBundleRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{13}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BatchUpdateFederatedBundleRequest) GetBundle() []*types.Bundle {
@@ -800,7 +899,7 @@ type BatchUpdateFederatedBundleResponse struct {
 
 func (x *BatchUpdateFederatedBundleResponse) Reset() {
 	*x = BatchUpdateFederatedBundleResponse{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[14]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -812,7 +911,7 @@ func (x *BatchUpdateFederatedBundleResponse) String() string {
 func (*BatchUpdateFederatedBundleResponse) ProtoMessage() {}
 
 func (x *BatchUpdateFederatedBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[14]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -825,7 +924,7 @@ func (x *BatchUpdateFederatedBundleResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use BatchUpdateFederatedBundleResponse.ProtoReflect.Descriptor instead.
 func (*BatchUpdateFederatedBundleResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{14}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *BatchUpdateFederatedBundleResponse) GetResults() []*BatchUpdateFederatedBundleResponse_Result {
@@ -847,7 +946,7 @@ type BatchSetFederatedBundleRequest struct {
 
 func (x *BatchSetFederatedBundleRequest) Reset() {
 	*x = BatchSetFederatedBundleRequest{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[15]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -859,7 +958,7 @@ func (x *BatchSetFederatedBundleRequest) String() string {
 func (*BatchSetFederatedBundleRequest) ProtoMessage() {}
 
 func (x *BatchSetFederatedBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[15]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -872,7 +971,7 @@ func (x *BatchSetFederatedBundleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchSetFederatedBundleRequest.ProtoReflect.Descriptor instead.
 func (*BatchSetFederatedBundleRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{15}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *BatchSetFederatedBundleRequest) GetBundle() []*types.Bundle {
@@ -899,7 +998,7 @@ type BatchSetFederatedBundleResponse struct {
 
 func (x *BatchSetFederatedBundleResponse) Reset() {
 	*x = BatchSetFederatedBundleResponse{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[16]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -911,7 +1010,7 @@ func (x *BatchSetFederatedBundleResponse) String() string {
 func (*BatchSetFederatedBundleResponse) ProtoMessage() {}
 
 func (x *BatchSetFederatedBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[16]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -924,7 +1023,7 @@ func (x *BatchSetFederatedBundleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchSetFederatedBundleResponse.ProtoReflect.Descriptor instead.
 func (*BatchSetFederatedBundleResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{16}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *BatchSetFederatedBundleResponse) GetResults() []*BatchSetFederatedBundleResponse_Result {
@@ -946,7 +1045,7 @@ type BatchDeleteFederatedBundleRequest struct {
 
 func (x *BatchDeleteFederatedBundleRequest) Reset() {
 	*x = BatchDeleteFederatedBundleRequest{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[17]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -958,7 +1057,7 @@ func (x *BatchDeleteFederatedBundleRequest) String() string {
 func (*BatchDeleteFederatedBundleRequest) ProtoMessage() {}
 
 func (x *BatchDeleteFederatedBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[17]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -971,7 +1070,7 @@ func (x *BatchDeleteFederatedBundleRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchDeleteFederatedBundleRequest.ProtoReflect.Descriptor instead.
 func (*BatchDeleteFederatedBundleRequest) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{17}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *BatchDeleteFederatedBundleRequest) GetTrustDomains() []string {
@@ -998,7 +1097,7 @@ type BatchDeleteFederatedBundleResponse struct {
 
 func (x *BatchDeleteFederatedBundleResponse) Reset() {
 	*x = BatchDeleteFederatedBundleResponse{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[18]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1010,7 +1109,7 @@ func (x *BatchDeleteFederatedBundleResponse) String() string {
 func (*BatchDeleteFederatedBundleResponse) ProtoMessage() {}
 
 func (x *BatchDeleteFederatedBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[18]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1023,7 +1122,7 @@ func (x *BatchDeleteFederatedBundleResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use BatchDeleteFederatedBundleResponse.ProtoReflect.Descriptor instead.
 func (*BatchDeleteFederatedBundleResponse) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{18}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *BatchDeleteFederatedBundleResponse) GetResults() []*BatchDeleteFederatedBundleResponse_Result {
@@ -1045,7 +1144,7 @@ type BatchCreateFederatedBundleResponse_Result struct {
 
 func (x *BatchCreateFederatedBundleResponse_Result) Reset() {
 	*x = BatchCreateFederatedBundleResponse_Result{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[19]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1057,7 +1156,7 @@ func (x *BatchCreateFederatedBundleResponse_Result) String() string {
 func (*BatchCreateFederatedBundleResponse_Result) ProtoMessage() {}
 
 func (x *BatchCreateFederatedBundleResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[19]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1070,7 +1169,7 @@ func (x *BatchCreateFederatedBundleResponse_Result) ProtoReflect() protoreflect.
 
 // Deprecated: Use BatchCreateFederatedBundleResponse_Result.ProtoReflect.Descriptor instead.
 func (*BatchCreateFederatedBundleResponse_Result) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{12, 0}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{14, 0}
 }
 
 func (x *BatchCreateFederatedBundleResponse_Result) GetStatus() *types.Status {
@@ -1099,7 +1198,7 @@ type BatchUpdateFederatedBundleResponse_Result struct {
 
 func (x *BatchUpdateFederatedBundleResponse_Result) Reset() {
 	*x = BatchUpdateFederatedBundleResponse_Result{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[20]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1111,7 +1210,7 @@ func (x *BatchUpdateFederatedBundleResponse_Result) String() string {
 func (*BatchUpdateFederatedBundleResponse_Result) ProtoMessage() {}
 
 func (x *BatchUpdateFederatedBundleResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[20]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1124,7 +1223,7 @@ func (x *BatchUpdateFederatedBundleResponse_Result) ProtoReflect() protoreflect.
 
 // Deprecated: Use BatchUpdateFederatedBundleResponse_Result.ProtoReflect.Descriptor instead.
 func (*BatchUpdateFederatedBundleResponse_Result) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{14, 0}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{16, 0}
 }
 
 func (x *BatchUpdateFederatedBundleResponse_Result) GetStatus() *types.Status {
@@ -1153,7 +1252,7 @@ type BatchSetFederatedBundleResponse_Result struct {
 
 func (x *BatchSetFederatedBundleResponse_Result) Reset() {
 	*x = BatchSetFederatedBundleResponse_Result{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[21]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1165,7 +1264,7 @@ func (x *BatchSetFederatedBundleResponse_Result) String() string {
 func (*BatchSetFederatedBundleResponse_Result) ProtoMessage() {}
 
 func (x *BatchSetFederatedBundleResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[21]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1178,7 +1277,7 @@ func (x *BatchSetFederatedBundleResponse_Result) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use BatchSetFederatedBundleResponse_Result.ProtoReflect.Descriptor instead.
 func (*BatchSetFederatedBundleResponse_Result) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{16, 0}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{18, 0}
 }
 
 func (x *BatchSetFederatedBundleResponse_Result) GetStatus() *types.Status {
@@ -1208,7 +1307,7 @@ type BatchDeleteFederatedBundleResponse_Result struct {
 
 func (x *BatchDeleteFederatedBundleResponse_Result) Reset() {
 	*x = BatchDeleteFederatedBundleResponse_Result{}
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[22]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1220,7 +1319,7 @@ func (x *BatchDeleteFederatedBundleResponse_Result) String() string {
 func (*BatchDeleteFederatedBundleResponse_Result) ProtoMessage() {}
 
 func (x *BatchDeleteFederatedBundleResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[22]
+	mi := &file_spire_api_server_bundle_v1_bundle_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1233,7 +1332,7 @@ func (x *BatchDeleteFederatedBundleResponse_Result) ProtoReflect() protoreflect.
 
 // Deprecated: Use BatchDeleteFederatedBundleResponse_Result.ProtoReflect.Descriptor instead.
 func (*BatchDeleteFederatedBundleResponse_Result) Descriptor() ([]byte, []int) {
-	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{18, 0}
+	return file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP(), []int{20, 0}
 }
 
 func (x *BatchDeleteFederatedBundleResponse_Result) GetStatus() *types.Status {
@@ -1260,13 +1359,14 @@ const file_spire_api_server_bundle_v1_bundle_proto_rawDesc = "" +
 	"\x05count\x18\x01 \x01(\x05R\x05count\"P\n" +
 	"\x10GetBundleRequest\x12<\n" +
 	"\voutput_mask\x18\x01 \x01(\v2\x1b.spire.api.types.BundleMaskR\n" +
-	"outputMask\"\xa4\x02\n" +
+	"outputMask\"\xe6\x02\n" +
 	"\x13AppendBundleRequest\x12K\n" +
 	"\x10x509_authorities\x18\x01 \x03(\v2 .spire.api.types.X509CertificateR\x0fx509Authorities\x12@\n" +
 	"\x0fjwt_authorities\x18\x02 \x03(\v2\x17.spire.api.types.JWTKeyR\x0ejwtAuthorities\x12<\n" +
 	"\voutput_mask\x18\x03 \x01(\v2\x1b.spire.api.types.BundleMaskR\n" +
 	"outputMask\x12@\n" +
-	"\x0fwit_authorities\x18\x04 \x03(\v2\x17.spire.api.types.WITKeyR\x0ewitAuthorities\"Z\n" +
+	"\x0fwit_authorities\x18\x04 \x03(\v2\x17.spire.api.types.WITKeyR\x0ewitAuthorities\x12@\n" +
+	"\x0fwag_authorities\x18\x05 \x03(\v2\x17.spire.api.types.WAGKeyR\x0ewagAuthorities\"Z\n" +
 	"\x1aPublishJWTAuthorityRequest\x12<\n" +
 	"\rjwt_authority\x18\x01 \x01(\v2\x17.spire.api.types.JWTKeyR\fjwtAuthority\"_\n" +
 	"\x1bPublishJWTAuthorityResponse\x12@\n" +
@@ -1274,7 +1374,11 @@ const file_spire_api_server_bundle_v1_bundle_proto_rawDesc = "" +
 	"\x1aPublishWITAuthorityRequest\x12<\n" +
 	"\rwit_authority\x18\x01 \x01(\v2\x17.spire.api.types.WITKeyR\fwitAuthority\"_\n" +
 	"\x1bPublishWITAuthorityResponse\x12@\n" +
-	"\x0fwit_authorities\x18\x01 \x03(\v2\x17.spire.api.types.WITKeyR\x0ewitAuthorities\"\x97\x01\n" +
+	"\x0fwit_authorities\x18\x01 \x03(\v2\x17.spire.api.types.WITKeyR\x0ewitAuthorities\"Z\n" +
+	"\x1aPublishWAGAuthorityRequest\x12<\n" +
+	"\rwag_authority\x18\x01 \x01(\v2\x17.spire.api.types.WAGKeyR\fwagAuthority\"_\n" +
+	"\x1bPublishWAGAuthorityResponse\x12@\n" +
+	"\x0fwag_authorities\x18\x01 \x03(\v2\x17.spire.api.types.WAGKeyR\x0ewagAuthorities\"\x97\x01\n" +
 	"\x1bListFederatedBundlesRequest\x12<\n" +
 	"\voutput_mask\x18\x01 \x01(\v2\x1b.spire.api.types.BundleMaskR\n" +
 	"outputMask\x12\x1b\n" +
@@ -1330,13 +1434,14 @@ const file_spire_api_server_bundle_v1_bundle_proto_rawDesc = "" +
 	"\aresults\x18\x01 \x03(\v2E.spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.ResultR\aresults\x1a\\\n" +
 	"\x06Result\x12/\n" +
 	"\x06status\x18\x01 \x01(\v2\x17.spire.api.types.StatusR\x06status\x12!\n" +
-	"\ftrust_domain\x18\x02 \x01(\tR\vtrustDomain2\x9c\v\n" +
+	"\ftrust_domain\x18\x02 \x01(\tR\vtrustDomain2\xa5\f\n" +
 	"\x06Bundle\x12q\n" +
 	"\fCountBundles\x12/.spire.api.server.bundle.v1.CountBundlesRequest\x1a0.spire.api.server.bundle.v1.CountBundlesResponse\x12R\n" +
 	"\tGetBundle\x12,.spire.api.server.bundle.v1.GetBundleRequest\x1a\x17.spire.api.types.Bundle\x12X\n" +
 	"\fAppendBundle\x12/.spire.api.server.bundle.v1.AppendBundleRequest\x1a\x17.spire.api.types.Bundle\x12\x86\x01\n" +
 	"\x13PublishJWTAuthority\x126.spire.api.server.bundle.v1.PublishJWTAuthorityRequest\x1a7.spire.api.server.bundle.v1.PublishJWTAuthorityResponse\x12\x86\x01\n" +
-	"\x13PublishWITAuthority\x126.spire.api.server.bundle.v1.PublishWITAuthorityRequest\x1a7.spire.api.server.bundle.v1.PublishWITAuthorityResponse\x12\x89\x01\n" +
+	"\x13PublishWITAuthority\x126.spire.api.server.bundle.v1.PublishWITAuthorityRequest\x1a7.spire.api.server.bundle.v1.PublishWITAuthorityResponse\x12\x86\x01\n" +
+	"\x13PublishWAGAuthority\x126.spire.api.server.bundle.v1.PublishWAGAuthorityRequest\x1a7.spire.api.server.bundle.v1.PublishWAGAuthorityResponse\x12\x89\x01\n" +
 	"\x14ListFederatedBundles\x127.spire.api.server.bundle.v1.ListFederatedBundlesRequest\x1a8.spire.api.server.bundle.v1.ListFederatedBundlesResponse\x12d\n" +
 	"\x12GetFederatedBundle\x125.spire.api.server.bundle.v1.GetFederatedBundleRequest\x1a\x17.spire.api.types.Bundle\x12\x9b\x01\n" +
 	"\x1aBatchCreateFederatedBundle\x12=.spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest\x1a>.spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse\x12\x9b\x01\n" +
@@ -1357,7 +1462,7 @@ func file_spire_api_server_bundle_v1_bundle_proto_rawDescGZIP() []byte {
 }
 
 var file_spire_api_server_bundle_v1_bundle_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_spire_api_server_bundle_v1_bundle_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_spire_api_server_bundle_v1_bundle_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_spire_api_server_bundle_v1_bundle_proto_goTypes = []any{
 	(BatchDeleteFederatedBundleRequest_Mode)(0),       // 0: spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest.Mode
 	(*CountBundlesRequest)(nil),                       // 1: spire.api.server.bundle.v1.CountBundlesRequest
@@ -1368,87 +1473,95 @@ var file_spire_api_server_bundle_v1_bundle_proto_goTypes = []any{
 	(*PublishJWTAuthorityResponse)(nil),               // 6: spire.api.server.bundle.v1.PublishJWTAuthorityResponse
 	(*PublishWITAuthorityRequest)(nil),                // 7: spire.api.server.bundle.v1.PublishWITAuthorityRequest
 	(*PublishWITAuthorityResponse)(nil),               // 8: spire.api.server.bundle.v1.PublishWITAuthorityResponse
-	(*ListFederatedBundlesRequest)(nil),               // 9: spire.api.server.bundle.v1.ListFederatedBundlesRequest
-	(*ListFederatedBundlesResponse)(nil),              // 10: spire.api.server.bundle.v1.ListFederatedBundlesResponse
-	(*GetFederatedBundleRequest)(nil),                 // 11: spire.api.server.bundle.v1.GetFederatedBundleRequest
-	(*BatchCreateFederatedBundleRequest)(nil),         // 12: spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest
-	(*BatchCreateFederatedBundleResponse)(nil),        // 13: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse
-	(*BatchUpdateFederatedBundleRequest)(nil),         // 14: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest
-	(*BatchUpdateFederatedBundleResponse)(nil),        // 15: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse
-	(*BatchSetFederatedBundleRequest)(nil),            // 16: spire.api.server.bundle.v1.BatchSetFederatedBundleRequest
-	(*BatchSetFederatedBundleResponse)(nil),           // 17: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse
-	(*BatchDeleteFederatedBundleRequest)(nil),         // 18: spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest
-	(*BatchDeleteFederatedBundleResponse)(nil),        // 19: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse
-	(*BatchCreateFederatedBundleResponse_Result)(nil), // 20: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result
-	(*BatchUpdateFederatedBundleResponse_Result)(nil), // 21: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result
-	(*BatchSetFederatedBundleResponse_Result)(nil),    // 22: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result
-	(*BatchDeleteFederatedBundleResponse_Result)(nil), // 23: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.Result
-	(*types.BundleMask)(nil),                          // 24: spire.api.types.BundleMask
-	(*types.X509Certificate)(nil),                     // 25: spire.api.types.X509Certificate
-	(*types.JWTKey)(nil),                              // 26: spire.api.types.JWTKey
-	(*types.WITKey)(nil),                              // 27: spire.api.types.WITKey
-	(*types.Bundle)(nil),                              // 28: spire.api.types.Bundle
-	(*types.Status)(nil),                              // 29: spire.api.types.Status
+	(*PublishWAGAuthorityRequest)(nil),                // 9: spire.api.server.bundle.v1.PublishWAGAuthorityRequest
+	(*PublishWAGAuthorityResponse)(nil),               // 10: spire.api.server.bundle.v1.PublishWAGAuthorityResponse
+	(*ListFederatedBundlesRequest)(nil),               // 11: spire.api.server.bundle.v1.ListFederatedBundlesRequest
+	(*ListFederatedBundlesResponse)(nil),              // 12: spire.api.server.bundle.v1.ListFederatedBundlesResponse
+	(*GetFederatedBundleRequest)(nil),                 // 13: spire.api.server.bundle.v1.GetFederatedBundleRequest
+	(*BatchCreateFederatedBundleRequest)(nil),         // 14: spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest
+	(*BatchCreateFederatedBundleResponse)(nil),        // 15: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse
+	(*BatchUpdateFederatedBundleRequest)(nil),         // 16: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest
+	(*BatchUpdateFederatedBundleResponse)(nil),        // 17: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse
+	(*BatchSetFederatedBundleRequest)(nil),            // 18: spire.api.server.bundle.v1.BatchSetFederatedBundleRequest
+	(*BatchSetFederatedBundleResponse)(nil),           // 19: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse
+	(*BatchDeleteFederatedBundleRequest)(nil),         // 20: spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest
+	(*BatchDeleteFederatedBundleResponse)(nil),        // 21: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse
+	(*BatchCreateFederatedBundleResponse_Result)(nil), // 22: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result
+	(*BatchUpdateFederatedBundleResponse_Result)(nil), // 23: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result
+	(*BatchSetFederatedBundleResponse_Result)(nil),    // 24: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result
+	(*BatchDeleteFederatedBundleResponse_Result)(nil), // 25: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.Result
+	(*types.BundleMask)(nil),                          // 26: spire.api.types.BundleMask
+	(*types.X509Certificate)(nil),                     // 27: spire.api.types.X509Certificate
+	(*types.JWTKey)(nil),                              // 28: spire.api.types.JWTKey
+	(*types.WITKey)(nil),                              // 29: spire.api.types.WITKey
+	(*types.WAGKey)(nil),                              // 30: spire.api.types.WAGKey
+	(*types.Bundle)(nil),                              // 31: spire.api.types.Bundle
+	(*types.Status)(nil),                              // 32: spire.api.types.Status
 }
 var file_spire_api_server_bundle_v1_bundle_proto_depIdxs = []int32{
-	24, // 0: spire.api.server.bundle.v1.GetBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
-	25, // 1: spire.api.server.bundle.v1.AppendBundleRequest.x509_authorities:type_name -> spire.api.types.X509Certificate
-	26, // 2: spire.api.server.bundle.v1.AppendBundleRequest.jwt_authorities:type_name -> spire.api.types.JWTKey
-	24, // 3: spire.api.server.bundle.v1.AppendBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
-	27, // 4: spire.api.server.bundle.v1.AppendBundleRequest.wit_authorities:type_name -> spire.api.types.WITKey
-	26, // 5: spire.api.server.bundle.v1.PublishJWTAuthorityRequest.jwt_authority:type_name -> spire.api.types.JWTKey
-	26, // 6: spire.api.server.bundle.v1.PublishJWTAuthorityResponse.jwt_authorities:type_name -> spire.api.types.JWTKey
-	27, // 7: spire.api.server.bundle.v1.PublishWITAuthorityRequest.wit_authority:type_name -> spire.api.types.WITKey
-	27, // 8: spire.api.server.bundle.v1.PublishWITAuthorityResponse.wit_authorities:type_name -> spire.api.types.WITKey
-	24, // 9: spire.api.server.bundle.v1.ListFederatedBundlesRequest.output_mask:type_name -> spire.api.types.BundleMask
-	28, // 10: spire.api.server.bundle.v1.ListFederatedBundlesResponse.bundles:type_name -> spire.api.types.Bundle
-	24, // 11: spire.api.server.bundle.v1.GetFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
-	28, // 12: spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest.bundle:type_name -> spire.api.types.Bundle
-	24, // 13: spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
-	20, // 14: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result
-	28, // 15: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest.bundle:type_name -> spire.api.types.Bundle
-	24, // 16: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest.input_mask:type_name -> spire.api.types.BundleMask
-	24, // 17: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
-	21, // 18: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result
-	28, // 19: spire.api.server.bundle.v1.BatchSetFederatedBundleRequest.bundle:type_name -> spire.api.types.Bundle
-	24, // 20: spire.api.server.bundle.v1.BatchSetFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
-	22, // 21: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result
-	0,  // 22: spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest.mode:type_name -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest.Mode
-	23, // 23: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.Result
-	29, // 24: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
-	28, // 25: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result.bundle:type_name -> spire.api.types.Bundle
-	29, // 26: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
-	28, // 27: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result.bundle:type_name -> spire.api.types.Bundle
-	29, // 28: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
-	28, // 29: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result.bundle:type_name -> spire.api.types.Bundle
-	29, // 30: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
-	1,  // 31: spire.api.server.bundle.v1.Bundle.CountBundles:input_type -> spire.api.server.bundle.v1.CountBundlesRequest
-	3,  // 32: spire.api.server.bundle.v1.Bundle.GetBundle:input_type -> spire.api.server.bundle.v1.GetBundleRequest
-	4,  // 33: spire.api.server.bundle.v1.Bundle.AppendBundle:input_type -> spire.api.server.bundle.v1.AppendBundleRequest
-	5,  // 34: spire.api.server.bundle.v1.Bundle.PublishJWTAuthority:input_type -> spire.api.server.bundle.v1.PublishJWTAuthorityRequest
-	7,  // 35: spire.api.server.bundle.v1.Bundle.PublishWITAuthority:input_type -> spire.api.server.bundle.v1.PublishWITAuthorityRequest
-	9,  // 36: spire.api.server.bundle.v1.Bundle.ListFederatedBundles:input_type -> spire.api.server.bundle.v1.ListFederatedBundlesRequest
-	11, // 37: spire.api.server.bundle.v1.Bundle.GetFederatedBundle:input_type -> spire.api.server.bundle.v1.GetFederatedBundleRequest
-	12, // 38: spire.api.server.bundle.v1.Bundle.BatchCreateFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest
-	14, // 39: spire.api.server.bundle.v1.Bundle.BatchUpdateFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest
-	16, // 40: spire.api.server.bundle.v1.Bundle.BatchSetFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchSetFederatedBundleRequest
-	18, // 41: spire.api.server.bundle.v1.Bundle.BatchDeleteFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest
-	2,  // 42: spire.api.server.bundle.v1.Bundle.CountBundles:output_type -> spire.api.server.bundle.v1.CountBundlesResponse
-	28, // 43: spire.api.server.bundle.v1.Bundle.GetBundle:output_type -> spire.api.types.Bundle
-	28, // 44: spire.api.server.bundle.v1.Bundle.AppendBundle:output_type -> spire.api.types.Bundle
-	6,  // 45: spire.api.server.bundle.v1.Bundle.PublishJWTAuthority:output_type -> spire.api.server.bundle.v1.PublishJWTAuthorityResponse
-	8,  // 46: spire.api.server.bundle.v1.Bundle.PublishWITAuthority:output_type -> spire.api.server.bundle.v1.PublishWITAuthorityResponse
-	10, // 47: spire.api.server.bundle.v1.Bundle.ListFederatedBundles:output_type -> spire.api.server.bundle.v1.ListFederatedBundlesResponse
-	28, // 48: spire.api.server.bundle.v1.Bundle.GetFederatedBundle:output_type -> spire.api.types.Bundle
-	13, // 49: spire.api.server.bundle.v1.Bundle.BatchCreateFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse
-	15, // 50: spire.api.server.bundle.v1.Bundle.BatchUpdateFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse
-	17, // 51: spire.api.server.bundle.v1.Bundle.BatchSetFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchSetFederatedBundleResponse
-	19, // 52: spire.api.server.bundle.v1.Bundle.BatchDeleteFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse
-	42, // [42:53] is the sub-list for method output_type
-	31, // [31:42] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	26, // 0: spire.api.server.bundle.v1.GetBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
+	27, // 1: spire.api.server.bundle.v1.AppendBundleRequest.x509_authorities:type_name -> spire.api.types.X509Certificate
+	28, // 2: spire.api.server.bundle.v1.AppendBundleRequest.jwt_authorities:type_name -> spire.api.types.JWTKey
+	26, // 3: spire.api.server.bundle.v1.AppendBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
+	29, // 4: spire.api.server.bundle.v1.AppendBundleRequest.wit_authorities:type_name -> spire.api.types.WITKey
+	30, // 5: spire.api.server.bundle.v1.AppendBundleRequest.wag_authorities:type_name -> spire.api.types.WAGKey
+	28, // 6: spire.api.server.bundle.v1.PublishJWTAuthorityRequest.jwt_authority:type_name -> spire.api.types.JWTKey
+	28, // 7: spire.api.server.bundle.v1.PublishJWTAuthorityResponse.jwt_authorities:type_name -> spire.api.types.JWTKey
+	29, // 8: spire.api.server.bundle.v1.PublishWITAuthorityRequest.wit_authority:type_name -> spire.api.types.WITKey
+	29, // 9: spire.api.server.bundle.v1.PublishWITAuthorityResponse.wit_authorities:type_name -> spire.api.types.WITKey
+	30, // 10: spire.api.server.bundle.v1.PublishWAGAuthorityRequest.wag_authority:type_name -> spire.api.types.WAGKey
+	30, // 11: spire.api.server.bundle.v1.PublishWAGAuthorityResponse.wag_authorities:type_name -> spire.api.types.WAGKey
+	26, // 12: spire.api.server.bundle.v1.ListFederatedBundlesRequest.output_mask:type_name -> spire.api.types.BundleMask
+	31, // 13: spire.api.server.bundle.v1.ListFederatedBundlesResponse.bundles:type_name -> spire.api.types.Bundle
+	26, // 14: spire.api.server.bundle.v1.GetFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
+	31, // 15: spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest.bundle:type_name -> spire.api.types.Bundle
+	26, // 16: spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
+	22, // 17: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result
+	31, // 18: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest.bundle:type_name -> spire.api.types.Bundle
+	26, // 19: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest.input_mask:type_name -> spire.api.types.BundleMask
+	26, // 20: spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
+	23, // 21: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result
+	31, // 22: spire.api.server.bundle.v1.BatchSetFederatedBundleRequest.bundle:type_name -> spire.api.types.Bundle
+	26, // 23: spire.api.server.bundle.v1.BatchSetFederatedBundleRequest.output_mask:type_name -> spire.api.types.BundleMask
+	24, // 24: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result
+	0,  // 25: spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest.mode:type_name -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest.Mode
+	25, // 26: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.results:type_name -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.Result
+	32, // 27: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
+	31, // 28: spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse.Result.bundle:type_name -> spire.api.types.Bundle
+	32, // 29: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
+	31, // 30: spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse.Result.bundle:type_name -> spire.api.types.Bundle
+	32, // 31: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
+	31, // 32: spire.api.server.bundle.v1.BatchSetFederatedBundleResponse.Result.bundle:type_name -> spire.api.types.Bundle
+	32, // 33: spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse.Result.status:type_name -> spire.api.types.Status
+	1,  // 34: spire.api.server.bundle.v1.Bundle.CountBundles:input_type -> spire.api.server.bundle.v1.CountBundlesRequest
+	3,  // 35: spire.api.server.bundle.v1.Bundle.GetBundle:input_type -> spire.api.server.bundle.v1.GetBundleRequest
+	4,  // 36: spire.api.server.bundle.v1.Bundle.AppendBundle:input_type -> spire.api.server.bundle.v1.AppendBundleRequest
+	5,  // 37: spire.api.server.bundle.v1.Bundle.PublishJWTAuthority:input_type -> spire.api.server.bundle.v1.PublishJWTAuthorityRequest
+	7,  // 38: spire.api.server.bundle.v1.Bundle.PublishWITAuthority:input_type -> spire.api.server.bundle.v1.PublishWITAuthorityRequest
+	9,  // 39: spire.api.server.bundle.v1.Bundle.PublishWAGAuthority:input_type -> spire.api.server.bundle.v1.PublishWAGAuthorityRequest
+	11, // 40: spire.api.server.bundle.v1.Bundle.ListFederatedBundles:input_type -> spire.api.server.bundle.v1.ListFederatedBundlesRequest
+	13, // 41: spire.api.server.bundle.v1.Bundle.GetFederatedBundle:input_type -> spire.api.server.bundle.v1.GetFederatedBundleRequest
+	14, // 42: spire.api.server.bundle.v1.Bundle.BatchCreateFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchCreateFederatedBundleRequest
+	16, // 43: spire.api.server.bundle.v1.Bundle.BatchUpdateFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchUpdateFederatedBundleRequest
+	18, // 44: spire.api.server.bundle.v1.Bundle.BatchSetFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchSetFederatedBundleRequest
+	20, // 45: spire.api.server.bundle.v1.Bundle.BatchDeleteFederatedBundle:input_type -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleRequest
+	2,  // 46: spire.api.server.bundle.v1.Bundle.CountBundles:output_type -> spire.api.server.bundle.v1.CountBundlesResponse
+	31, // 47: spire.api.server.bundle.v1.Bundle.GetBundle:output_type -> spire.api.types.Bundle
+	31, // 48: spire.api.server.bundle.v1.Bundle.AppendBundle:output_type -> spire.api.types.Bundle
+	6,  // 49: spire.api.server.bundle.v1.Bundle.PublishJWTAuthority:output_type -> spire.api.server.bundle.v1.PublishJWTAuthorityResponse
+	8,  // 50: spire.api.server.bundle.v1.Bundle.PublishWITAuthority:output_type -> spire.api.server.bundle.v1.PublishWITAuthorityResponse
+	10, // 51: spire.api.server.bundle.v1.Bundle.PublishWAGAuthority:output_type -> spire.api.server.bundle.v1.PublishWAGAuthorityResponse
+	12, // 52: spire.api.server.bundle.v1.Bundle.ListFederatedBundles:output_type -> spire.api.server.bundle.v1.ListFederatedBundlesResponse
+	31, // 53: spire.api.server.bundle.v1.Bundle.GetFederatedBundle:output_type -> spire.api.types.Bundle
+	15, // 54: spire.api.server.bundle.v1.Bundle.BatchCreateFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchCreateFederatedBundleResponse
+	17, // 55: spire.api.server.bundle.v1.Bundle.BatchUpdateFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchUpdateFederatedBundleResponse
+	19, // 56: spire.api.server.bundle.v1.Bundle.BatchSetFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchSetFederatedBundleResponse
+	21, // 57: spire.api.server.bundle.v1.Bundle.BatchDeleteFederatedBundle:output_type -> spire.api.server.bundle.v1.BatchDeleteFederatedBundleResponse
+	46, // [46:58] is the sub-list for method output_type
+	34, // [34:46] is the sub-list for method input_type
+	34, // [34:34] is the sub-list for extension type_name
+	34, // [34:34] is the sub-list for extension extendee
+	0,  // [0:34] is the sub-list for field type_name
 }
 
 func init() { file_spire_api_server_bundle_v1_bundle_proto_init() }
@@ -1462,7 +1575,7 @@ func file_spire_api_server_bundle_v1_bundle_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_spire_api_server_bundle_v1_bundle_proto_rawDesc), len(file_spire_api_server_bundle_v1_bundle_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   23,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

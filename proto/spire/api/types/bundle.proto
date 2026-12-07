@@ -21,6 +21,9 @@ message Bundle {
 
     // WIT authorities for authenticating WIT-SVIDs.
     repeated WITKey wit_authorities = 6;
+
+    // WAG authorities for verifying WAGs (Workload Authorization Grants).
+    repeated WAGKey wag_authorities = 7;
 }
 
 message X509Certificate {
@@ -61,6 +64,21 @@ message WITKey {
     bool tainted = 4;
 }
 
+message WAGKey {
+    // The PKIX encoded public key.
+    bytes public_key = 1;
+
+    // The key identifier.
+    string key_id = 2;
+
+    // When the key expires (seconds since Unix epoch). If zero, the key does
+    // not expire.
+    int64 expires_at = 3;
+
+    // This authority is no longer secure and must not be used
+    bool tainted = 4;
+}
+
 message BundleMask {
     // x509_authorities field mask.
     bool x509_authorities = 2;
@@ -76,4 +94,7 @@ message BundleMask {
 
     // wit_authorities field mask.
     bool wit_authorities = 6;
+
+    // wag_authorities field mask.
+    bool wag_authorities = 7;
 }

@@ -1,0 +1,29 @@
+syntax = "proto3";
+package spire.api.types;
+
+option go_package = "github.com/spiffe/spire-api-sdk/proto/spire/api/types";
+
+import "spire/api/types/spiffeid.proto";
+
+// Workload Authorization Grant (WAG). A WAG is not an SVID; it is a JWT
+// authorization grant (RFC 7523) presented by a workload to an external
+// authorization server. It contains the raw WAG token as well as a few
+// denormalized fields for convenience.
+message WAG {
+    // The serialized WAG token.
+    string token = 1;
+
+    // The SPIFFE ID of the subject of the WAG.
+    spire.api.types.SPIFFEID id = 2;
+
+    // Expiration timestamp (seconds since Unix epoch).
+    int64 expires_at = 3;
+
+    // Issuance timestamp (seconds since Unix epoch).
+    int64 issued_at = 4;
+
+    // The scope values granted in the WAG. This may be a subset of the
+    // requested scope, as the server may remove scope values it is not
+    // willing to grant. Empty if the WAG carries no scope claim.
+    repeated string scope = 5;
+}
